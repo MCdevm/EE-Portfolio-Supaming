@@ -1,0 +1,10 @@
+{
+  "name": "Flame Sensor HW-038",
+  "author": "Supaming Prombut",
+  "pins": [
+    "VCC",
+    "GND",
+    "DO",
+    "AO"
+  ]
+}

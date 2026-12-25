@@ -1,0 +1,25 @@
+# 02 — Adjustable DC Power Supply (Bridge Rectifier & LM317T Home-Etched PCB)
+
+**Author:** Supaming Prombut (`670910628`) & Supattra Phimthongngam (`670910411`)  
+**Course:** Analog and Digital Electronic Circuits (`631260-165`), Silpakorn University  
+**Full 76-Page Engineering Report (PDF):** [View in Google Drive Portfolio](https://drive.google.com/drive/folders/174BKtkVf_Ubdo43VF4w_Hqb6aRzn5h1B?usp=sharing)
+
+---
+
+## Overview & Key Specifications
+
+Designed, simulated, etched, soldered, and bench-tested an adjustable linear DC power supply converting `220V AC` mains into a regulated **`1.3V–17V DC`** (`1.27V–17.3V` measured) bench output:
+
+- **Input Stage:** `220V AC -> 12V AC` step-down transformer (`14.1 Vrms` no-load -> `19.94 Vpk`) via `2-pin Terminal Block`.
+- **Rectification & Filtering:** `1N4007` full-wave diode bridge rectifier (`18.18 Vdc` measured rectified peak) + **`680µF`** bulk electrolytic filter capacitor + `0.1µF` / `10µF` decoupling capacitors.
+- **Voltage Regulation & Protection:** **`LM317T`** adjustable 3-terminal positive regulator mounted on an aluminum heatsink, `1N4148` protection diode, `5kΩ` potentiometer for continuous output adjustment, red LED power indicator, and integrated digital voltmeter module.
+- **CAD & Fabrication:** Circuit verification in **`OrCAD PSpice`**, single-sided PCB layout in **`EasyEDA`**, toner transfer + manual touch-up, ferric-chloride (`FeCl3` 1:2) home etching, acetone cleaning, drilling, and through-hole soldering.
+
+## Bench Verification & Multimeter Load Tests
+
+| Test / Parameter | Theoretical / Target | Measured Value | Error / Observation |
+|---|---|---|---|
+| **Output Voltage Range** | `1.25V – ~17V DC` | `1.27V – 17.3V DC` | Full adjustable span verified |
+| **Setpoint Accuracy (`10.0V` Target)** | `10.00 V` (`Vref = 1.25V`, `R1 = 240Ω`, `RP = 1680Ω`) | `9.80 V` (`Vref = 1.23V`, `R1 = 230Ω`, `RP = 1600Ω`) | **`2.0%`** deviation due to component tolerance |
+| **LED Load Test (`2.42V – 16.0V`)** | `10.0 V` | `9.97 V` at `7.1 mA` | Stable load regulation |
+| **DC Motor Load (Micro 130)** | `1–3 V` (`0.35–0.4 A` rated) | Starts at `~2.0 V` (`3.9 mA` initial); under higher motor draw, linear stage voltage sagged as expected | Observed current-limiting & thermal drop behavior |

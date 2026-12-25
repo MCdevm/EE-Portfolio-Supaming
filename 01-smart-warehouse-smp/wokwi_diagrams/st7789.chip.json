@@ -1,0 +1,14 @@
+{
+  "name": "ST7789 IPS TFT Display (1.69 inch)",
+  "author": "Supaming Prombut",
+  "pins": [
+    "GND",
+    "VCC",
+    "SCL",
+    "SDA",
+    "RES",
+    "DC",
+    "CS",
+    "BLK"
+  ]
+}

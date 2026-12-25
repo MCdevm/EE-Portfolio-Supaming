@@ -1,0 +1,963 @@
+[
+    {
+        "id": "ffa5e9eb400a62de",
+        "type": "tab",
+        "label": "SMP Master Control SCADA",
+        "disabled": false,
+        "info": "ศูนย์ควบคุมระบบคลังสินค้าอัจฉริยะมัลติเอเจนต์ SMP"
+    },
+    {
+        "id": "54d32bed52c55736",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Broker",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "c115bd658fc6f217",
+        "type": "ui-base",
+        "name": "SMP Operations Center",
+        "path": "/dashboard",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ]
+    },
+    {
+        "id": "7fb1becdea020adc",
+        "type": "ui-theme",
+        "name": "Industrial SCADA Theme",
+        "colors": {
+            "surface": "#1e293b",
+            "primary": "#0284c7",
+            "bgPage": "#0f172a",
+            "groupBg": "#1e293b",
+            "groupOutline": "#334155"
+        }
+    },
+    {
+        "id": "291d32a463104051",
+        "type": "ui-page",
+        "name": "1. Overview & Interlocks",
+        "ui": "c115bd658fc6f217",
+        "path": "/overview",
+        "theme": "7fb1becdea020adc",
+        "order": 1,
+        "className": "",
+        "layout": "grid"
+    },
+    {
+        "id": "ef217695578e4fa4",
+        "type": "ui-page",
+        "name": "2. Environment & Telemetry",
+        "ui": "c115bd658fc6f217",
+        "path": "/environment",
+        "theme": "7fb1becdea020adc",
+        "order": 2,
+        "className": "",
+        "layout": "grid"
+    },
+    {
+        "id": "2ed0ae4bdf334b19",
+        "type": "ui-page",
+        "name": "3. Security & Perimeter Radar",
+        "ui": "c115bd658fc6f217",
+        "path": "/security",
+        "theme": "7fb1becdea020adc",
+        "order": 3,
+        "className": "",
+        "layout": "grid"
+    },
+    {
+        "id": "002c4ef1342e4313",
+        "type": "ui-page",
+        "name": "4. Logistics & Conveyor",
+        "ui": "c115bd658fc6f217",
+        "path": "/logistics",
+        "theme": "7fb1becdea020adc",
+        "order": 4,
+        "className": "",
+        "layout": "grid"
+    },
+    {
+        "id": "b8b7d1d4100647c4",
+        "type": "ui-page",
+        "name": "5. Access Control & RFID",
+        "ui": "c115bd658fc6f217",
+        "path": "/access",
+        "theme": "7fb1becdea020adc",
+        "order": 5,
+        "className": "",
+        "layout": "grid"
+    },
+    {
+        "id": "6cc738662577461e",
+        "type": "ui-page",
+        "name": "6. Thresholds & RGB Palette",
+        "ui": "c115bd658fc6f217",
+        "path": "/thresholds",
+        "theme": "7fb1becdea020adc",
+        "order": 6,
+        "className": "",
+        "layout": "grid"
+    },
+    {
+        "id": "cb719a702bde4dd8",
+        "type": "ui-page",
+        "name": "7. AI Vision Live Surveillance",
+        "ui": "c115bd658fc6f217",
+        "path": "/vision",
+        "theme": "7fb1becdea020adc",
+        "order": 7,
+        "className": "",
+        "layout": "grid"
+    },
+    {
+        "id": "f2cf91f2db744e5f",
+        "type": "ui-group",
+        "name": "Industrial Control & Safety Interlocks",
+        "page": "291d32a463104051",
+        "width": 6,
+        "height": 8,
+        "order": 1,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "7b8e0aca6640449f",
+        "type": "mqtt out",
+        "z": "ffa5e9eb400a62de",
+        "name": "Publish [SMP_bot_commands]",
+        "topic": "SMP_bot_commands",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "54d32bed52c55736",
+        "x": 550,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "32293f98cb4b49d4",
+        "type": "mqtt out",
+        "z": "ffa5e9eb400a62de",
+        "name": "Publish [SMP_bot_commands]",
+        "topic": "SMP_bot_commands",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "54d32bed52c55736",
+        "x": 550,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "2de9ca6b9de94bf7",
+        "type": "mqtt out",
+        "z": "ffa5e9eb400a62de",
+        "name": "Publish [SMP_bot_commands]",
+        "topic": "SMP_bot_commands",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "54d32bed52c55736",
+        "x": 550,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "584123967add427b",
+        "type": "mqtt out",
+        "z": "ffa5e9eb400a62de",
+        "name": "Publish [SMP_bot_commands]",
+        "topic": "SMP_bot_commands",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "54d32bed52c55736",
+        "x": 550,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "0a5ae164f7d84135",
+        "type": "ui-group",
+        "name": "Real-Time Climate & Environmental Telemetry",
+        "page": "ef217695578e4fa4",
+        "width": 12,
+        "height": 7,
+        "order": 1,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "6f9efaa013e44635",
+        "type": "ui-group",
+        "name": "Perimeter 180° Radar & Hazardous Gas Sentinels",
+        "page": "2ed0ae4bdf334b19",
+        "width": 12,
+        "height": 5,
+        "order": 1,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "a6cb650d37d54eaf",
+        "type": "ui-group",
+        "name": "Conveyor Belt & Live Stock Tracking",
+        "page": "002c4ef1342e4313",
+        "width": 6,
+        "height": 7,
+        "order": 1,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "4ba3df9c3a4f40b9",
+        "type": "ui-text",
+        "z": "ffa5e9eb400a62de",
+        "group": "a6cb650d37d54eaf",
+        "name": "Bottle Count Display",
+        "order": 1,
+        "width": 6,
+        "height": 2,
+        "label": "📦 ยอดสต็อกขวดน้ำคงคลัง (ขวด):",
+        "format": "<h2>{{msg.payload}} ขวด</h2>",
+        "x": 400,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "3118c5f5b0b84c7a",
+        "type": "mqtt out",
+        "z": "ffa5e9eb400a62de",
+        "name": "Publish [SMP_bot_commands]",
+        "topic": "SMP_bot_commands",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "54d32bed52c55736",
+        "x": 550,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "de9b6f22aba047a4",
+        "type": "mqtt out",
+        "z": "ffa5e9eb400a62de",
+        "name": "Publish [SMP_bot_commands]",
+        "topic": "SMP_bot_commands",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "54d32bed52c55736",
+        "x": 550,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "3bf6e348dc114d2c",
+        "type": "ui-group",
+        "name": "Master Access & Credential Gateways",
+        "page": "b8b7d1d4100647c4",
+        "width": 6,
+        "height": 9,
+        "order": 1,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "smp_ui_gate_terminal",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "3bf6e348dc114d2c",
+        "name": "Master Security Gate Console",
+        "order": 1,
+        "width": 6,
+        "height": 9,
+        "format": "<template>\n    <div style=\"background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #334155; font-family: sans-serif; display: flex; flex-direction: column; gap: 12px;\">\n        <!-- Header with Lock Status -->\n        <div style=\"display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 8px;\">\n            <div style=\"display: flex; align-items: center; gap: 8px;\">\n                <span style=\"font-size: 18px;\">🔐</span>\n                <span style=\"font-weight: bold; color: #38bdf8; font-size: 14px; text-transform: uppercase;\">\n                    Master Security Gate &amp; Credentials\n                </span>\n            </div>\n            <div :style=\"lockBadgeStyle\">\n                {{ isLocked ? '🔒 LOCKED DOWN' : '🔓 SECURE UNLOCKED' }}\n            </div>\n        </div>\n        <!-- Intruder Radar Alert Banner -->\n        <div v-if=\"intruderAlert\" style=\"background: rgba(239, 68, 68, 0.25); border: 2px solid #ef4444; border-radius: 6px; padding: 12px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);\">\n            <div style=\"display: flex; align-items: center; gap: 10px;\">\n                <span style=\"font-size: 26px;\">🚨</span>\n                <div>\n                    <div style=\"color: #ef4444; font-weight: bold; font-size: 14px;\">\n                        🚨 INTRUDER DETECTED! (Radar Alert - Enter PIN Below)\n                    </div>\n                    <div style=\"color: #fca5a5; font-size: 11px;\">\n                        เรดาร์ HC-SR04 ตรวจพบผู้บุกรุก กรุณากรอกรหัส Master PIN (YOUR_PASSCODE_HERE) ด้านล่างแล้วกดยืนยันเพื่อปลดล็อกเรดาร์และเปิดคลัง\n                    </div>\n                </div>\n            </div>\n            <div style=\"background: #ef4444; color: white; font-weight: bold; font-size: 11px; padding: 5px 10px; border-radius: 4px; text-align: center;\">\n                LOCKOUT<br>ACTIVE\n            </div>\n        </div>\n\n\n        <!-- Mode Switch Tabs -->\n        <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 8px;\">\n            <button @click=\"activeTab = 'unlock'\" :style=\"tabBtnStyle('unlock')\">\n                <span>🔓 ปลดล็อกประตูคลัง</span>\n            </button>\n            <button @click=\"activeTab = 'change'\" :style=\"tabBtnStyle('change')\">\n                <span>⚙️ เปลี่ยนรหัส PIN</span>\n            </button>\n        </div>\n\n        <!-- TAB 1: UNLOCK VAULT -->\n        <div v-if=\"activeTab === 'unlock'\" style=\"display: flex; flex-direction: column; gap: 10px;\">\n            <div style=\"font-size: 11px; color: #94a3b8; font-weight: bold; text-transform: uppercase;\">\n                กรอก Master PIN (ค่าเริ่มต้น: YOUR_PASSCODE_HERE)\n            </div>\n            <div style=\"display: flex; gap: 8px;\">\n                <input type=\"password\" maxlength=\"16\" v-model=\"inputPin\" @keyup.enter=\"submitUnlock\"\n                       placeholder=\"••••\"\n                       style=\"flex: 1; background: #1e293b; color: #38bdf8; border: 1px solid #0284c7; border-radius: 6px; padding: 8px 12px; font-size: 18px; font-weight: bold; letter-spacing: 4px; text-align: center;\" />\n                <button @click=\"inputPin = ''\"\n                        style=\"padding: 8px 12px; background: #1e293b; color: #94a3b8; border: 1px solid #334155; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold;\">\n                    ล้าง\n                </button>\n            </div>\n\n            <!-- Quick Numpad -->\n            <div style=\"display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;\">\n                <button v-for=\"n in ['1','2','3','4','5','6','7','8','9','C','0','⌫']\" :key=\"n\"\n                        @click=\"pressKey(n)\"\n                        style=\"padding: 8px; background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 5px; font-weight: bold; font-size: 14px; cursor: pointer;\">\n                    {{ n }}\n                </button>\n            </div>\n\n            <button @click=\"submitUnlock\"\n                    style=\"width: 100%; padding: 11px; background: #0284c7; color: #ffffff; border: 1px solid #38bdf8; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; box-shadow: 0 0 12px rgba(2, 132, 199, 0.4); display: flex; align-items: center; justify-content: center; gap: 8px;\">\n                <span>🔓</span>\n                <span>ยืนยันปลดล็อกประตูคลัง (ENTER PIN)</span>\n            </button>\n        </div>\n\n        <!-- TAB 2: CHANGE PIN -->\n        <div v-if=\"activeTab === 'change'\" style=\"display: flex; flex-direction: column; gap: 10px;\">\n            <div>\n                <div style=\"font-size: 11px; color: #94a3b8; margin-bottom: 4px;\">รหัสผ่านเดิม (Old PIN):</div>\n                <input type=\"password\" maxlength=\"16\" v-model=\"oldPin\"\n                       placeholder=\"กรอกรหัสเดิม เช่น YOUR_PASSCODE_HERE\"\n                       style=\"width: 100%; box-sizing: border-box; background: #1e293b; color: #ffffff; border: 1px solid #475569; border-radius: 5px; padding: 6px 10px; font-size: 14px;\" />\n            </div>\n            <div>\n                <div style=\"font-size: 11px; color: #94a3b8; margin-bottom: 4px;\">รหัสผ่านใหม่ (New PIN 4 หลัก):</div>\n                <input type=\"password\" maxlength=\"16\" v-model=\"newPin\"\n                       placeholder=\"กรอกรหัสใหม่ เช่น 5678\"\n                       style=\"width: 100%; box-sizing: border-box; background: #1e293b; color: #10b981; border: 1px solid #10b981; border-radius: 5px; padding: 6px 10px; font-size: 14px;\" />\n            </div>\n            <div>\n                <div style=\"font-size: 11px; color: #94a3b8; margin-bottom: 4px;\">ยืนยันรหัสใหม่ (Confirm New PIN):</div>\n                <input type=\"password\" maxlength=\"16\" v-model=\"confirmPin\"\n                       placeholder=\"พิมพ์รหัสใหม่อีกครั้ง\"\n                       style=\"width: 100%; box-sizing: border-box; background: #1e293b; color: #10b981; border: 1px solid #10b981; border-radius: 5px; padding: 6px 10px; font-size: 14px;\" />\n            </div>\n            <button @click=\"submitChangePin\"\n                    style=\"width: 100%; padding: 10px; background: #059669; color: #ffffff; border: 1px solid #10b981; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; box-shadow: 0 0 10px rgba(16, 185, 129, 0.4); display: flex; align-items: center; justify-content: center; gap: 8px;\">\n                <span>💾</span>\n                <span>บันทึกรหัสใหม่ลง NVS Flash</span>\n            </button>\n        </div>\n\n        <!-- RFID Card Badge (Read-Only) -->\n        <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155;\">\n            <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;\">\n                <span style=\"font-size: 11px; color: #94a3b8; font-weight: bold; text-transform: uppercase;\">\n                    🏷️ บัตรคีย์การ์ด RFID ที่ลงทะเบียน (UID Badge)\n                </span>\n                <span style=\"font-size: 10px; color: #10b981; font-weight: bold;\">● REGISTERED</span>\n            </div>\n            <div style=\"background: #0f172a; padding: 8px; border-radius: 5px; border: 1px solid #0284c7; text-align: center; font-family: monospace; font-size: 17px; font-weight: bold; color: #38bdf8; letter-spacing: 2px;\">\n                {{ registeredRfid }}\n            </div>\n            <div style=\"font-size: 10px; color: #64748b; margin-top: 5px; line-height: 1.4;\">\n                ℹ️ บัตรหลักใน NVS แตะบัตร RC522 จริงที่ตู้คอนโทรลเพื่อปลดล็อกได้ทันทีโดยไม่ต้องพิมพ์\n            </div>\n        </div>\n\n        <!-- Feedback Notification -->\n        <div v-if=\"feedbackMsg\" :style=\"feedbackStyle\">\n            {{ feedbackMsg }}\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            activeTab: 'unlock',\n            inputPin: '',\n            oldPin: '',\n            newPin: '',\n            confirmPin: '',\n            isLocked: false,\n            intruderAlert: false,\n            registeredRfid: 'YOUR_RFID_UID_HERE',\n            feedbackMsg: '',\n            feedbackType: 'info'\n        };\n    },\n    computed: {\n        lockBadgeStyle() {\n            return {\n                padding: '3px 8px',\n                borderRadius: '4px',\n                fontSize: '11px',\n                fontWeight: 'bold',\n                background: this.isLocked ? 'rgba(239, 68, 68, 0.2)' : 'rgba(16, 185, 129, 0.2)',\n                color: this.isLocked ? '#ef4444' : '#10b981',\n                border: '1px solid ' + (this.isLocked ? '#ef4444' : '#10b981')\n            };\n        },\n        feedbackStyle() {\n            const isErr = this.feedbackType === 'error';\n            return {\n                padding: '8px 10px',\n                borderRadius: '5px',\n                fontSize: '11px',\n                fontWeight: 'bold',\n                background: isErr ? 'rgba(239, 68, 68, 0.2)' : 'rgba(16, 185, 129, 0.2)',\n                color: isErr ? '#ef4444' : '#10b981',\n                border: '1px solid ' + (isErr ? '#ef4444' : '#10b981'),\n                textAlign: 'center'\n            };\n        }\n    },\n    methods: {\n        tabBtnStyle(tab) {\n            const active = this.activeTab === tab;\n            return {\n                padding: '7px 10px',\n                background: active ? '#0284c7' : '#1e293b',\n                color: active ? '#ffffff' : '#94a3b8',\n                border: '1px solid ' + (active ? '#38bdf8' : '#334155'),\n                borderRadius: '5px',\n                fontWeight: 'bold',\n                fontSize: '12px',\n                cursor: 'pointer'\n            };\n        },\n        pressKey(k) {\n            if (k === 'C') {\n                this.inputPin = '';\n            } else if (k === '⌫') {\n                this.inputPin = this.inputPin.slice(0, -1);\n            } else {\n                if (this.inputPin.length < 16) {\n                    this.inputPin += k;\n                }\n            }\n        },\n        submitUnlock() {\n            if (!this.inputPin) {\n                this.showMsg('⚠️ กรุณากรอกรหัส Master PIN ก่อนกดยืนยัน', 'error');\n                return;\n            }\n            this.send({\n                payload: {\n                    command: 'auth_pin',\n                    pin: this.inputPin,\n                    target: 'Node1'\n                }\n            });\n            this.showMsg('🚀 ส่งรหัส PIN ตรวจสอบไปยัง Node 1 เรียบร้อยแล้ว', 'info');\n            this.inputPin = '';\n        },\n        submitChangePin() {\n            if (!this.oldPin || !this.newPin) {\n                this.showMsg('⚠️ กรุณากรอกรหัสเดิมและรหัสใหม่ให้ครบถ้วน', 'error');\n                return;\n            }\n            if (this.newPin.length < 4) {\n                this.showMsg('⚠️ รหัสผ่านใหม่ต้องมีความยาวอย่างน้อย 4 หลัก', 'error');\n                return;\n            }\n            if (this.newPin !== this.confirmPin) {\n                this.showMsg('❌ รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน', 'error');\n                return;\n            }\n            this.send({\n                payload: {\n                    command: 'change_pin',\n                    old_pin: this.oldPin,\n                    new_pin: this.newPin,\n                    target: 'Node1'\n                }\n            });\n            this.showMsg('💾 ส่งคำสั่งเปลี่ยนรหัสผ่านไปยัง NVS Flash เรียบร้อยแล้ว', 'info');\n            this.oldPin = '';\n            this.newPin = '';\n            this.confirmPin = '';\n        },\n        showMsg(msg, type) {\n            this.feedbackMsg = msg;\n            this.feedbackType = type || 'info';\n            setTimeout(() => {\n                this.feedbackMsg = '';\n            }, 5000);\n        }\n    },\n    watch: {\n        msg: function(newMsg) {\n            if (!newMsg || !newMsg.payload) return;\n            const p = newMsg.payload;\n            if (p.intruder_alert !== undefined) this.intruderAlert = !!p.intruder_alert;\n            if (p.command === 'radar_alert') {\n                this.intruderAlert = true;\n                this.isLocked = true;\n            }\n            if (p.command === 'radar_cleared' || p.command === 'unlock_warehouse') {\n                this.intruderAlert = false;\n                this.isLocked = false;\n            }\n            if (p.command === 'lock_warehouse') this.isLocked = true;\n            if (p.command === 'unlock_warehouse') this.isLocked = false;\n            if (p.warehouse_locked !== undefined) this.isLocked = !!p.warehouse_locked;\n            if (p.rfid_uid) this.registeredRfid = p.rfid_uid;\n        }\n    }\n};\n</script>",
+        "templateScope": "local",
+        "className": "",
+        "x": 300,
+        "y": 960,
+        "wires": [
+            [
+                "smp_mqtt_out_commands"
+            ]
+        ],
+        "passthru": false
+    },
+    {
+        "id": "776b45c7d0694208",
+        "type": "ui-group",
+        "name": "Automated Setpoints & Critical Limits",
+        "page": "6cc738662577461e",
+        "width": 6,
+        "height": 7,
+        "order": 1,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "a009ce5b286a4330",
+        "type": "ui-group",
+        "name": "Real-Time AI Vision Video Feed",
+        "page": "cb719a702bde4dd8",
+        "width": 8,
+        "height": 8,
+        "order": 1,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "70f6489b36b145cb",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "a009ce5b286a4330",
+        "name": "Live Video Feed",
+        "order": 1,
+        "width": 8,
+        "height": 7,
+        "format": "<template>\n    <div style=\"text-align: center; padding: 12px; background: #0f172a; border-radius: 8px; font-family: sans-serif;\">\n        <div style=\"display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;\">\n            <span style=\"color: #38bdf8; font-weight: bold; font-size: 14px;\">📹 AI Vision Live MJPEG Stream (YOLOv8)</span>\n            <div style=\"display: flex; gap: 8px; align-items: center;\">\n                <span :style=\"{background: isLive ? '#10b981' : '#ef4444', color: '#ffffff', padding: '2px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold'}\">\n                    {{ isLive ? 'LIVE (PORT 5001)' : 'CONNECTING' }}\n                </span>\n            </div>\n        </div>\n        <div style=\"position: relative; width: 100%; min-height: 280px; background: #020617; border-radius: 6px; border: 2px solid #0284c7; overflow: hidden; display: flex; align-items: center; justify-content: center;\">\n            <img :src=\"streamUrl\"\n                 style=\"width: 100%; max-height: 480px; object-fit: contain; display: block;\"\n                 @error=\"onError\" />\n            <div v-if=\"!isLive\" style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(15,23,42,0.88); color: #f87171; font-weight: bold;\">\n                <span style=\"font-size: 32px; margin-bottom: 8px;\">📹</span>\n                <span style=\"font-size: 15px;\">Waiting for AI Camera Stream (Port 5001)...</span>\n                <span style=\"font-size: 12px; color: #94a3b8; margin-top: 4px;\">Target: http://{{ currentHost }}:5001/video_feed</span>\n                <button @click=\"refreshStream\" style=\"margin-top: 12px; background: #0284c7; color: white; border: none; border-radius: 4px; padding: 6px 14px; cursor: pointer; font-size: 13px; font-weight: bold;\">\n                    🔄 Retry Stream Now\n                </button>\n            </div>\n        </div>\n        <div style=\"display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; color: #94a3b8;\">\n            <span>Source: http://{{ currentHost }}:5001/video_feed</span>\n            <a :href=\"'http://' + currentHost + ':5001/video_feed'\" target=\"_blank\" style=\"color: #38bdf8; text-decoration: underline; font-weight: bold;\">\n                Open Full Stream ↗\n            </a>\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        const host = window.location.hostname || '127.0.0.1';\n        return {\n            currentHost: host,\n            isLive: true,\n            streamUrl: `http://${host}:5001/video_feed`,\n            healthTimer: null\n        };\n    },\n    mounted() {\n        this.checkHealth();\n        this.healthTimer = setInterval(() => {\n            this.checkHealth();\n        }, 2500);\n    },\n    unmounted() {\n        if (this.healthTimer) clearInterval(this.healthTimer);\n    },\n    methods: {\n        checkHealth() {\n            const host = window.location.hostname || '127.0.0.1';\n            fetch(`http://${host}:5001/health`, { method: 'GET', mode: 'cors', cache: 'no-store' })\n                .then(r => {\n                    if (r.ok) {\n                        if (!this.isLive) {\n                            this.isLive = true;\n                            this.streamUrl = `http://${host}:5001/video_feed?t=${Date.now()}`;\n                        }\n                    } else {\n                        this.isLive = false;\n                    }\n                })\n                .catch(() => {\n                    this.isLive = false;\n                });\n        },\n        onError() {\n            this.isLive = false;\n        },\n        refreshStream() {\n            const host = window.location.hostname || '127.0.0.1';\n            this.streamUrl = `http://${host}:5001/video_feed?t=${Date.now()}`;\n            this.checkHealth();\n        }\n    }\n}\n</script>",
+        "x": 350,
+        "y": 1260,
+        "wires": [
+            []
+        ],
+        "templateScope": "local",
+        "className": "",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true
+    },
+    {
+        "id": "5fd85dcb6ad44c40",
+        "type": "mqtt out",
+        "z": "ffa5e9eb400a62de",
+        "name": "Publish [SMP_bot_commands]",
+        "topic": "SMP_bot_commands",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "54d32bed52c55736",
+        "x": 600,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "468bce7b71a6433e",
+        "type": "ui-button",
+        "z": "ffa5e9eb400a62de",
+        "group": "group_p7_controls",
+        "name": "Snapshot Now Button",
+        "label": "📸 ถ่ายรูปสดทันที (Instant Snapshot)",
+        "order": 2,
+        "width": 4,
+        "height": 2,
+        "payload": "{\"command\": \"capture_now\", \"target\": \"camera\"}",
+        "payloadType": "json",
+        "x": 350,
+        "y": 1320,
+        "wires": [
+            [
+                "5fd85dcb6ad44c40"
+            ]
+        ],
+        "icon": "",
+        "iconPosition": "left",
+        "buttonColor": "#0284c7",
+        "textColor": "#ffffff"
+    },
+    {
+        "id": "group_p1_kpi_overview",
+        "type": "ui-group",
+        "name": "Executive SCADA Center & Health KPIs",
+        "page": "291d32a463104051",
+        "width": 6,
+        "height": 8,
+        "order": 2,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "template_p1_kpi_card",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "group_p1_kpi_overview",
+        "name": "Executive KPI Card",
+        "order": 1,
+        "width": 6,
+        "height": 6,
+        "templateScope": "local",
+        "className": "",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "format": "<template>\n    <div style=\"background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #334155; font-family: sans-serif; display: flex; flex-direction: column; gap: 10px;\">\n        <!-- Intruder Radar Alert Banner -->\n        <div v-if=\"intruderAlert\" style=\"background: rgba(239, 68, 68, 0.25); border: 2px solid #ef4444; border-radius: 6px; padding: 12px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);\">\n            <div style=\"display: flex; align-items: center; gap: 10px;\">\n                <span style=\"font-size: 26px;\">🚨</span>\n                <div>\n                    <div style=\"color: #ef4444; font-weight: bold; font-size: 13px; text-transform: uppercase;\">\n                        INTRUDER DETECTED! (Radar Alert - Enter PIN on Tab 5)\n                    </div>\n                    <div style=\"color: #fca5a5; font-size: 11px;\">\n                        เรดาร์ HC-SR04 ตรวจพบสิ่งกีดขวาง/ผู้บุกรุกในระยะวิกฤต! ระบบล็อกคลังอัตโนมัติ\n                    </div>\n                </div>\n            </div>\n            <div style=\"background: #ef4444; color: white; font-weight: bold; font-size: 11px; padding: 4px 8px; border-radius: 4px;\">\n                INTRUSION LOCKOUT\n            </div>\n        </div>\n\n        <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 10px;\">\n            <!-- System Operational Status -->\n            <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155; border-left: 3px solid #ef4444;\">\n                <div style=\"font-size: 10px; color: #94a3b8; font-weight: bold; text-transform: uppercase;\">SYSTEM OPERATIONAL STATUS</div>\n                <div style=\"font-size: 13px; font-weight: bold; margin-top: 4px;\" :style=\"{color: isSysOnline ? '#10b981' : '#f59e0b'}\">\n                    {{ isSysOnline ? '🟢 ACTIVE ONLINE' : '🟡 STANDBY (Press SYSTEM ON)' }}\n                </div>\n            </div>\n\n            <!-- Switching Power -->\n            <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155; border-left: 3px solid #38bdf8;\">\n                <div style=\"font-size: 10px; color: #94a3b8; font-weight: bold; text-transform: uppercase;\">SWITCHING POWER 220V/12V</div>\n                <div style=\"font-size: 12px; font-weight: bold; margin-top: 4px;\" :style=\"{color: isPowerOk ? '#10b981' : '#94a3b8'}\">\n                    {{ isPowerOk ? '⚡ 12.0V DC Stable (Nominal)' : '🔌 Power OFF / Disconnected' }}\n                </div>\n            </div>\n        </div>\n\n        <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 10px;\">\n            <!-- Node 1 Connection Indicator -->\n            <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155; border-left: 3px solid #f59e0b;\">\n                <div style=\"font-size: 10px; color: #94a3b8; font-weight: bold; text-transform: uppercase;\">NODE 1 (ESP32-S3 THE BOSS)</div>\n                <div style=\"font-size: 12px; font-weight: bold; margin-top: 4px;\" :style=\"{color: node1Online ? '#10b981' : '#94a3b8'}\">\n                    {{ node1Online ? '🟢 ฮาร์ดแวร์ออนไลน์ (Connected)' : '⚪ รอสัญญาณบอร์ด (Node 1 ออฟไลน์)' }}\n                </div>\n            </div>\n\n            <!-- Node 2 Connection Indicator -->\n            <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155; border-left: 3px solid #a855f7;\">\n                <div style=\"font-size: 10px; color: #94a3b8; font-weight: bold; text-transform: uppercase;\">NODE 2 (ESP32 ENVIRONMENT)</div>\n                <div style=\"font-size: 12px; font-weight: bold; margin-top: 4px;\" :style=\"{color: node2Online ? '#10b981' : '#94a3b8'}\">\n                    {{ node2Online ? '🟢 ฮาร์ดแวร์ออนไลน์ (Connected)' : '⚪ รอสัญญาณเซนเซอร์ (Node 2 ออฟไลน์)' }}\n                </div>\n            </div>\n        </div>\n\n        <!-- Safety & Telemetry Live Snapshot -->\n        <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155;\">\n            <div style=\"font-size: 10px; color: #94a3b8; font-weight: bold; text-transform: uppercase; margin-bottom: 6px;\">SAFETY & TELEMETRY LIVE SNAPSHOT</div>\n            <div style=\"display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px;\">\n                <span style=\"color: #cbd5e1;\">E-Stop Safety Circuit:</span>\n                <span :style=\"{color: isEStopSafe ? '#10b981' : (node1Online ? '#ef4444' : '#94a3b8'), fontWeight: 'bold'}\">\n                    {{ !node1Online ? '⚪ รอสัญญาณเซนเซอร์ (ฮาร์ดแวร์ออฟไลน์)' : (isEStopSafe ? '🟢 NORMAL UNLATCHED' : '🚨 EMERGENCY TRIPPED') }}\n                </span>\n            </div>\n            <div style=\"display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px;\">\n                <span style=\"color: #cbd5e1;\">Gas & Flame Sentinel:</span>\n                <span :style=\"{color: isSentinelOk ? '#10b981' : (node1Online ? '#ef4444' : '#94a3b8'), fontWeight: 'bold'}\">\n                    {{ !node1Online ? '⚪ รอสัญญาณเซนเซอร์ (ฮาร์ดแวร์ออฟไลน์)' : (isSentinelOk ? '🟢 CLEAR (No Flame / Clean Air)' : '🚨 HAZARD DETECTED') }}\n                </span>\n            </div>\n            <div style=\"display: flex; justify-content: space-between; font-size: 11px;\">\n                <span style=\"color: #cbd5e1;\">LINE Alert Bridge (SMP_bot):</span>\n                <span style=\"color: #10b981; font-weight: bold;\">CONNECTED (Ready to Notify)</span>\n            </div>\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            isSysOnline: false,\n            isPowerOk: false,\n            node1Online: false,\n            node2Online: false,\n            isEStopSafe: true,\n            isSentinelOk: true,\n            intruderAlert: false,\n            timer1: null,\n            timer2: null\n        }\n    },\n    watch: {\n        msg: function(newMsg) {\n            if (!newMsg || !newMsg.payload) return;\n            const p = newMsg.payload;\n            if (p.intruder_alert !== undefined) this.intruderAlert = !!p.intruder_alert;\n            if (p.command === \"radar_alert\") this.intruderAlert = true;\n            if (p.command === \"radar_cleared\" || p.command === \"unlock_warehouse\") this.intruderAlert = false;\n            if (p.node === 'Node1_Safety' || p.radar_angle !== undefined) {\n                this.node1Online = true;\n                this.isPowerOk = true;\n                if (p.sys_online !== undefined) this.isSysOnline = !!p.sys_online;\n                this.isSentinelOk = !(p.flame || (p.mq2_raw > 2500));\n                clearTimeout(this.timer1);\n                this.timer1 = setTimeout(() => {\n                    this.node1Online = false;\n                    this.checkOverallPower();\n                }, 15000);\n            }\n            if (p.node === 'Node2_Environment' || p.temperature !== undefined) {\n                this.node2Online = true;\n                this.isPowerOk = true;\n                if (p.sys_enabled !== undefined) this.isSysOnline = !!p.sys_enabled;\n                clearTimeout(this.timer2);\n                this.timer2 = setTimeout(() => {\n                    this.node2Online = false;\n                    this.checkOverallPower();\n                }, 15000);\n            }\n            if (p.command === \"sys_on\") this.isSysOnline = true;\n            if (p.command === \"sys_off\") this.isSysOnline = false;\n            if (p.command === \"emergency_shutdown\") {\n                this.isEStopSafe = false;\n                this.isSysOnline = false;\n            }\n            if (p.command === \"reset_emergency\" || p.command === \"emergency_clear\") {\n                this.isEStopSafe = true;\n                this.isSysOnline = false;\n            }\n        }\n    },\n    methods: {\n        checkOverallPower() {\n            if (!this.node1Online && !this.node2Online) {\n                this.isPowerOk = false;\n                this.isSysOnline = false;\n            }\n        }\n    }\n}\n</script>",
+        "x": 300,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "group_p2_actuators",
+        "type": "ui-group",
+        "name": "HVAC & Irrigation Actuators (Manual Overrides)",
+        "page": "ef217695578e4fa4",
+        "width": 6,
+        "height": 7,
+        "order": 2,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "group_p2_standards",
+        "type": "ui-group",
+        "name": "Industrial Storage Environmental Criteria",
+        "page": "ef217695578e4fa4",
+        "width": 6,
+        "height": 4,
+        "order": 3,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "template_p2_standards_card",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "group_p2_standards",
+        "name": "Environmental Criteria Card",
+        "order": 1,
+        "width": 6,
+        "height": 3,
+        "templateScope": "local",
+        "className": "",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "format": "<template>\n    <div style=\"padding: 10px; font-family: sans-serif; color: #cbd5e1; font-size: 12px; line-height: 1.6;\">\n        <div style=\"display: flex; justify-content: space-between; border-bottom: 1px solid #334155; padding-bottom: 4px; margin-bottom: 6px;\">\n            <span>🌡️ Temperature Operating Envelope:</span>\n            <span style=\"color: #38bdf8; font-weight: bold;\">20°C - 35°C (Fan On &gt; 40°C)</span>\n        </div>\n        <div style=\"display: flex; justify-content: space-between; border-bottom: 1px solid #334155; padding-bottom: 4px; margin-bottom: 6px;\">\n            <span>💧 Warehouse Mold Prevention:</span>\n            <span style=\"color: #38bdf8; font-weight: bold;\">Relative Humidity &lt; 75%</span>\n        </div>\n        <div style=\"display: flex; justify-content: space-between; border-bottom: 1px solid #334155; padding-bottom: 4px; margin-bottom: 6px;\">\n            <span>🌱 Soil Moisture Auto-Watering:</span>\n            <span style=\"color: #38bdf8; font-weight: bold;\">Auto Pump &gt; 3000 ADC (10s Rest)</span>\n        </div>\n        <div style=\"display: flex; justify-content: space-between;\">\n            <span>🌧️ Heavy Rain Flood Prevention:</span>\n            <span style=\"color: #38bdf8; font-weight: bold;\">Auto Pump Cutoff &lt; 1500 ADC</span>\n        </div>\n    </div>\n</template>",
+        "x": 300,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "group_p3_guard",
+        "type": "ui-group",
+        "name": "Radar Servo Console & Security Incident Protocols",
+        "page": "2ed0ae4bdf334b19",
+        "width": 12,
+        "height": 10,
+        "order": 2,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "template_p3_guard_card",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "group_p3_guard",
+        "name": "Security Protocol Card",
+        "order": 2,
+        "width": 12,
+        "height": 4,
+        "templateScope": "local",
+        "className": "",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "format": "<template>\n    <div style=\"display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 8px; font-family: sans-serif;\">\n        <div style=\"background: #0f172a; padding: 10px; border-radius: 8px; border-top: 3px solid #38bdf8;\">\n            <div style=\"font-weight: bold; color: #38bdf8; font-size: 13px;\">📡 Ultrasonic Radar Sweep</div>\n            <div style=\"font-size: 11px; color: #94a3b8; margin-top: 4px;\">Auto Mode: Continuous 0°-180° sweep every 3s. Manual Mode: Stationary distance sentinel.</div>\n        </div>\n        <div style=\"background: #0f172a; padding: 10px; border-radius: 8px; border-top: 3px solid #ef4444;\">\n            <div style=\"font-weight: bold; color: #f87171; font-size: 13px;\">🔥 Critical Flame &amp; MQ-2 Gas</div>\n            <div style=\"font-size: 11px; color: #94a3b8; margin-top: 4px;\">Hardware Interlock cuts power immediately on flame or &gt; 1000 PPM gas. Auto-latches Factory Stop.</div>\n        </div>\n        <div style=\"background: #0f172a; padding: 10px; border-radius: 8px; border-top: 3px solid #f59e0b;\">\n            <div style=\"font-weight: bold; color: #fbbf24; font-size: 13px;\">🚨 Locked Warehouse Vault</div>\n            <div style=\"font-size: 11px; color: #94a3b8; margin-top: 4px;\">Dual trigger: PIR motion OR unexpected light/flashlight initiates local buzzer &amp; LINE Thai alert.</div>\n        </div>\n    </div>\n</template>",
+        "x": 300,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "group_p4_jog",
+        "type": "ui-group",
+        "name": "Conveyor Jogging & Stepper Stations",
+        "page": "002c4ef1342e4313",
+        "width": 6,
+        "height": 5,
+        "order": 2,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "template_p4_logistics_info",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "group_p4_jog",
+        "name": "Logistics Station Info",
+        "order": 3,
+        "width": 6,
+        "height": 3,
+        "templateScope": "local",
+        "className": "",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "format": "<template>\n    <div style=\"padding: 10px; font-family: sans-serif; color: #cbd5e1; font-size: 12px; line-height: 1.6;\">\n        <div style=\"background: #0f172a; padding: 8px; border-radius: 6px; margin-bottom: 8px;\">\n            <div style=\"color: #38bdf8; font-weight: bold;\">⚙️ 28BYJ-48 Stepper &amp; ULN2003 Driver</div>\n            <div style=\"color: #94a3b8; font-size: 11px;\">Gear ratio: 64:1 (2048 steps/rev). Safe speed: 1-12 RPM.</div>\n        </div>\n        <div style=\"background: #0f172a; padding: 8px; border-radius: 6px;\">\n            <div style=\"color: #10b981; font-weight: bold;\">🛡️ Automatic Coil Heat Relief</div>\n            <div style=\"color: #94a3b8; font-size: 11px;\">Power to coils is automatically de-energized upon step completion to prevent driver heat buildup.</div>\n        </div>\n    </div>\n</template>",
+        "x": 300,
+        "y": 820,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "group_p5_audit",
+        "type": "ui-group",
+        "name": "Access Clearance & Security Registry",
+        "page": "b8b7d1d4100647c4",
+        "width": 6,
+        "height": 5,
+        "order": 2,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "template_p5_audit_card",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "group_p5_audit",
+        "name": "Access Policy Card",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "templateScope": "local",
+        "className": "",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "format": "<template>\n    <div style=\"padding: 10px; font-family: sans-serif; color: #cbd5e1; font-size: 12px; line-height: 1.6;\">\n        <div style=\"background: #0f172a; padding: 10px; border-radius: 6px; margin-bottom: 10px; border-left: 3px solid #10b981;\">\n            <div style=\"font-weight: bold; color: #10b981;\">🔑 Master Authorization Protocol</div>\n            <div style=\"color: #94a3b8; font-size: 11px; margin-top: 2px;\">Enter 4-digit PIN followed by [#] or tap registered RFID RC522 card to clear intruder lockout.</div>\n        </div>\n        <div style=\"background: #0f172a; padding: 10px; border-radius: 6px; border-left: 3px solid #38bdf8;\">\n            <div style=\"font-weight: bold; color: #38bdf8;\">💾 Non-Volatile Flash Memory</div>\n            <div style=\"color: #94a3b8; font-size: 11px; margin-top: 2px;\">Default PIN: YOUR_PASSCODE_HERE | Default Card UID: YOUR_RFID_UID_HERE. Stored in ESP32-S3 Flash NVS partition.</div>\n        </div>\n    </div>\n</template>",
+        "x": 300,
+        "y": 1020,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "group_p6_palette",
+        "type": "ui-group",
+        "name": "14-Color Industrial RGB Palette & Mixer",
+        "page": "6cc738662577461e",
+        "width": 6,
+        "height": 12,
+        "order": 2,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "group_p7_controls",
+        "type": "ui-group",
+        "name": "AI Vision Controls & Snapshot Station",
+        "page": "cb719a702bde4dd8",
+        "width": 4,
+        "height": 8,
+        "order": 2,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "template_p7_ai_status",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "group_p7_controls",
+        "name": "AI Detection Status",
+        "order": 2,
+        "width": 4,
+        "height": 5,
+        "templateScope": "local",
+        "className": "",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "format": "<template>\n    <div style=\"padding: 10px; font-family: sans-serif; color: #cbd5e1; font-size: 12px; line-height: 1.5;\">\n        <div style=\"background: #0f172a; padding: 10px; border-radius: 6px; margin-bottom: 8px;\">\n            <div style=\"color: #38bdf8; font-weight: bold; font-size: 13px;\">🎯 YOLOv8 Detection</div>\n            <div style=\"color: #94a3b8; font-size: 11px;\">Confidence threshold: 65%</div>\n        </div>\n        <div style=\"background: #0f172a; padding: 10px; border-radius: 6px;\">\n            <div style=\"color: #a855f7; font-weight: bold; font-size: 13px;\">⚡ Direct TFT Stream</div>\n            <div style=\"color: #94a3b8; font-size: 11px;\">160x120 RGB565 over MQTT topic SMP_tft_image</div>\n        </div>\n    </div>\n</template>",
+        "x": 300,
+        "y": 1420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "smp_mqtt_in_status",
+        "type": "mqtt in",
+        "z": "ffa5e9eb400a62de",
+        "name": "Listen [SMP_status]",
+        "topic": "SMP_status",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "54d32bed52c55736",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 100,
+        "y": 1400,
+        "wires": [
+            [
+                "smp_func_distribute_telemetry"
+            ]
+        ]
+    },
+    {
+        "id": "smp_mqtt_in_commands",
+        "type": "mqtt in",
+        "z": "ffa5e9eb400a62de",
+        "name": "Listen [SMP_bot_commands]",
+        "topic": "SMP_bot_commands",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "54d32bed52c55736",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 1450,
+        "wires": [
+            [
+                "smp_func_distribute_commands"
+            ]
+        ]
+    },
+    {
+        "id": "smp_func_distribute_telemetry",
+        "type": "function",
+        "z": "ffa5e9eb400a62de",
+        "name": "Distribute Sensor Telemetry",
+        "func": "// Process telemetry packet\nlet p = msg.payload;\nif (typeof p === 'string') {\n    try { p = JSON.parse(p); } catch (e) {}\n}\nif (!p) return null;\n\n// Full telemetry object for dashboard widgets\nconst msgObj = { payload: p };\n\n// Route 8: Bottle Count (Page 4 numeric text)\nlet msgStock = null;\nif (p.stock && p.stock.bottle !== undefined) msgStock = { payload: Number(p.stock.bottle) };\nelse if (p.bottles !== undefined) msgStock = { payload: Number(p.bottles) };\n\nreturn [msgObj, msgObj, msgObj, msgObj, msgObj, msgObj, msgObj, msgStock, msgObj];",
+        "outputs": 9,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1400,
+        "wires": [
+            [
+                "template_p1_kpi_card",
+                "smp_ui_p1_control_console",
+                "smp_ui_selective_auto",
+                "smp_ui_environment_actuators",
+                "smp_ui_gate_terminal"
+            ],
+            [
+                "smp_ui_climate_scada_dials"
+            ],
+            [],
+            [],
+            [
+                "smp_ui_servo_console"
+            ],
+            [],
+            [
+                "smp_ui_flame_gas_sentinel"
+            ],
+            [
+                "4ba3df9c3a4f40b9"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "smp_func_distribute_commands",
+        "type": "function",
+        "z": "ffa5e9eb400a62de",
+        "name": "Parse Bot & Interlock Commands",
+        "func": "let p = msg.payload;\nif (typeof p === 'string') {\n    try { p = JSON.parse(p); } catch (e) {}\n}\nif (!p) return null;\n\n// Normalize emergency flag while preserving all command properties\nif (p.command === 'emergency_shutdown' || p.command === 'emergency_trip') {\n    p.emergency = true;\n} else if (p.command === 'reset_emergency' || p.command === 'emergency_clear') {\n    p.emergency = false;\n}\n\nreturn [{ payload: p }];",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1450,
+        "wires": [
+            [
+                "template_p1_kpi_card",
+                "smp_ui_p1_control_console",
+                "smp_ui_environment_actuators",
+                "smp_ui_selective_auto",
+                "smp_ui_flame_gas_sentinel",
+                "smp_ui_servo_console",
+                "smp_ui_gate_terminal",
+                "smp_ui_threshold_station",
+                "smp_ui_rgb_mixer"
+            ]
+        ]
+    },
+    {
+        "id": "smp_ui_rgb_mixer",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "group_p6_palette",
+        "name": "Custom RGB Color Mixing Console",
+        "order": 1,
+        "width": 6,
+        "height": 12,
+        "format": "<template>\n    <div style=\"background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #334155; font-family: sans-serif;\">\n        <!-- Header -->\n        <div style=\"display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid #1e293b; padding-bottom: 8px;\">\n            <div style=\"display: flex; align-items: center; gap: 8px;\">\n                <span style=\"font-size: 16px;\">🎨</span>\n                <span style=\"font-weight: bold; color: #38bdf8; font-size: 14px; text-transform: uppercase;\">\n                    กล่องผสมสี NeoPixel &amp; พาเลทอุตสาหกรรม\n                </span>\n            </div>\n            <div :style=\"{'width': '38px', 'height': '22px', 'background': hexColor, 'border-radius': '4px', 'border': '2px solid #ffffff', 'box-shadow': '0 0 10px ' + hexColor}\"></div>\n        </div>\n\n        <!-- Color Picker & Hex Code -->\n        <div style=\"display: flex; align-items: center; gap: 10px; margin-bottom: 12px;\">\n            <input type=\"color\" v-model=\"hexColor\" @input=\"onHexChange\" style=\"width: 48px; height: 36px; cursor: pointer; border: none; background: transparent; padding: 0;\"/>\n            <input type=\"text\" v-model=\"hexColor\" @change=\"onHexChange\" placeholder=\"#00FF88\" style=\"flex: 1; padding: 6px 10px; background: #1e293b; color: #ffffff; border: 1px solid #475569; border-radius: 6px; font-weight: bold; font-family: monospace; font-size: 14px; text-transform: uppercase;\"/>\n        </div>\n\n        <!-- Red Slider & Input -->\n        <div style=\"margin-bottom: 10px;\">\n            <div style=\"display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;\">\n                <span style=\"color: #ef4444; font-weight: bold;\">🔴 RED (แดง): {{r}}</span>\n                <input type=\"number\" min=\"0\" max=\"255\" v-model.number=\"r\" @input=\"onRgbChange\" style=\"width: 65px; background: #1e293b; color: #ffffff; border: 1px solid #ef4444; border-radius: 4px; padding: 2px 6px; text-align: center; font-weight: bold;\"/>\n            </div>\n            <input type=\"range\" min=\"0\" max=\"255\" v-model.number=\"r\" @input=\"onRgbChange\" style=\"width: 100%; accent-color: #ef4444; cursor: pointer;\"/>\n        </div>\n\n        <!-- Green Slider & Input -->\n        <div style=\"margin-bottom: 10px;\">\n            <div style=\"display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;\">\n                <span style=\"color: #10b981; font-weight: bold;\">🟢 GREEN (เขียว): {{g}}</span>\n                <input type=\"number\" min=\"0\" max=\"255\" v-model.number=\"g\" @input=\"onRgbChange\" style=\"width: 65px; background: #1e293b; color: #ffffff; border: 1px solid #10b981; border-radius: 4px; padding: 2px 6px; text-align: center; font-weight: bold;\"/>\n            </div>\n            <input type=\"range\" min=\"0\" max=\"255\" v-model.number=\"g\" @input=\"onRgbChange\" style=\"width: 100%; accent-color: #10b981; cursor: pointer;\"/>\n        </div>\n\n        <!-- Blue Slider & Input -->\n        <div style=\"margin-bottom: 12px;\">\n            <div style=\"display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;\">\n                <span style=\"color: #3b82f6; font-weight: bold;\">🔵 BLUE (น้ำเงิน): {{b}}</span>\n                <input type=\"number\" min=\"0\" max=\"255\" v-model.number=\"b\" @input=\"onRgbChange\" style=\"width: 65px; background: #1e293b; color: #ffffff; border: 1px solid #3b82f6; border-radius: 4px; padding: 2px 6px; text-align: center; font-weight: bold;\"/>\n            </div>\n            <input type=\"range\" min=\"0\" max=\"255\" v-model.number=\"b\" @input=\"onRgbChange\" style=\"width: 100%; accent-color: #3b82f6; cursor: pointer;\"/>\n        </div>\n\n        <!-- Apply Button -->\n        <button @click=\"applyColor\" style=\"width: 100%; padding: 9px; background: #0284c7; color: white; border: 1px solid #38bdf8; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.2s; font-size: 13px; box-shadow: 0 0 10px rgba(2, 132, 199, 0.35); display: flex; align-items: center; justify-content: center; gap: 6px;\">\n            <span>🚀</span>\n            <span>ส่งคำสั่งเปลี่ยนสี NeoPixel (Node 1)</span>\n        </button>\n\n        <!-- 14-Color Industrial Palette (Clean 2-Column Grid) -->\n        <div style=\"margin-top: 14px; border-top: 1px solid #334155; padding-top: 10px;\">\n            <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;\">\n                <span style=\"font-size: 12px; font-weight: bold; color: #cbd5e1; text-transform: uppercase;\">\n                    🏭 14 สีพาเลทอุตสาหกรรม (Preset Palette)\n                </span>\n                <span style=\"font-size: 10px; color: #94a3b8;\">\n                    คลิกเพื่อซิงก์สไลเดอร์ทันที\n                </span>\n            </div>\n            <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 6px;\">\n                <button v-for=\"(p, idx) in presets\" :key=\"idx\" @click=\"selectPreset(p)\"\n                    :style=\"{\n                        'background': '#1e293b',\n                        'border': hexColor.toUpperCase() === p.hex.toUpperCase() ? '2px solid #38bdf8' : '1px solid #334155',\n                        'color': '#f8fafc',\n                        'padding': '6px 8px',\n                        'border-radius': '5px',\n                        'cursor': 'pointer',\n                        'display': 'flex',\n                        'align-items': 'center',\n                        'gap': '7px',\n                        'font-size': '11px',\n                        'font-weight': '600',\n                        'transition': 'all 0.15s ease',\n                        'box-shadow': hexColor.toUpperCase() === p.hex.toUpperCase() ? '0 0 8px rgba(56, 189, 248, 0.45)' : 'none'\n                    }\">\n                    <span :style=\"{\n                        'width': '14px',\n                        'height': '14px',\n                        'background': p.hex,\n                        'border-radius': '3px',\n                        'border': p.hex === '#000000' ? '1px solid #475569' : '1px solid #ffffff',\n                        'flex-shrink': '0'\n                    }\"></span>\n                    <span style=\"white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; flex: 1;\">\n                        {{ p.name }}\n                    </span>\n                </button>\n            </div>\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            hexColor: \"#00FF88\",\n            r: 0,\n            g: 255,\n            b: 136,\n            presets: [\n                { name: \"Factory Green\", hex: \"#00FF00\", r: 0, g: 255, b: 0 },\n                { name: \"Ocean Blue\", hex: \"#0055FF\", r: 0, g: 85, b: 255 },\n                { name: \"Alert Red\", hex: \"#FF0000\", r: 255, g: 0, b: 0 },\n                { name: \"Amber Yellow\", hex: \"#FFBF00\", r: 255, g: 191, b: 0 },\n                { name: \"Cyber Cyan\", hex: \"#00FFFF\", r: 0, g: 255, b: 255 },\n                { name: \"Neon Magenta\", hex: \"#FF00FF\", r: 255, g: 0, b: 255 },\n                { name: \"Pure White\", hex: \"#FFFFFF\", r: 255, g: 255, b: 255 },\n                { name: \"Warm Gold\", hex: \"#FFD700\", r: 255, g: 215, b: 0 },\n                { name: \"Sunset Orange\", hex: \"#FF5722\", r: 255, g: 87, b: 34 },\n                { name: \"Hot Pink\", hex: \"#FF1493\", r: 255, g: 20, b: 147 },\n                { name: \"Electric Lime\", hex: \"#39FF14\", r: 57, g: 255, b: 20 },\n                { name: \"Deep Violet\", hex: \"#8B00FF\", r: 139, g: 0, b: 255 },\n                { name: \"Ice Turquoise\", hex: \"#00E5FF\", r: 0, g: 229, b: 255 },\n                { name: \"Stealth Dark / OFF\", hex: \"#000000\", r: 0, g: 0, b: 0 }\n            ]\n        };\n    },\n    methods: {\n        onHexChange() {\n            let hex = this.hexColor.replace('#', '').trim();\n            if (hex.length === 6 && /^[0-9A-Fa-f]{6}$/.test(hex)) {\n                this.hexColor = '#' + hex.toUpperCase();\n                this.r = parseInt(hex.substring(0, 2), 16);\n                this.g = parseInt(hex.substring(2, 4), 16);\n                this.b = parseInt(hex.substring(4, 6), 16);\n            }\n        },\n        onRgbChange() {\n            const toHex = (n) => {\n                const val = Math.max(0, Math.min(255, Number(n) || 0));\n                const hex = val.toString(16).toUpperCase();\n                return hex.length === 1 ? '0' + hex : hex;\n            };\n            this.hexColor = '#' + toHex(this.r) + toHex(this.g) + toHex(this.b);\n        },\n        selectPreset(p) {\n            this.r = p.r;\n            this.g = p.g;\n            this.b = p.b;\n            this.hexColor = p.hex;\n            this.send({\n                payload: {\n                    command: \"set_rgb\",\n                    value: this.hexColor,\n                    r: this.r,\n                    g: this.g,\n                    b: this.b,\n                    target: \"Node1\"\n                }\n            });\n        },\n        applyColor() {\n            this.send({\n                payload: {\n                    command: \"set_rgb\",\n                    value: this.hexColor,\n                    r: this.r,\n                    g: this.g,\n                    b: this.b,\n                    target: \"Node1\"\n                }\n            });\n        }\n    },\n    watch: {\n        msg: function(newMsg) {\n            if (!newMsg || !newMsg.payload) return;\n            const p = newMsg.payload;\n            if (p.command === \"set_rgb\" || (p.r !== undefined && p.g !== undefined && p.b !== undefined)) {\n                if (p.r !== undefined && p.g !== undefined && p.b !== undefined) {\n                    this.r = Number(p.r);\n                    this.g = Number(p.g);\n                    this.b = Number(p.b);\n                    if (p.value && typeof p.value === 'string' && p.value.startsWith('#')) {\n                        this.hexColor = p.value.toUpperCase();\n                    } else {\n                        this.onRgbChange();\n                    }\n                } else if (p.value && typeof p.value === 'string') {\n                    if (p.value.startsWith('#')) {\n                        this.hexColor = p.value.toUpperCase();\n                        this.onHexChange();\n                    } else {\n                        const matched = this.presets.find(pr => pr.name.toLowerCase().includes(p.value.toLowerCase()));\n                        if (matched) {\n                            this.r = matched.r;\n                            this.g = matched.g;\n                            this.b = matched.b;\n                            this.hexColor = matched.hex;\n                        }\n                    }\n                }\n            }\n        }\n    }\n};\n</script>",
+        "templateScope": "local",
+        "x": 300,
+        "y": 1200,
+        "wires": [
+            [
+                "smp_mqtt_out_commands"
+            ]
+        ],
+        "passthru": false
+    },
+    {
+        "id": "smp_mqtt_out_commands",
+        "type": "mqtt out",
+        "z": "ffa5e9eb400a62de",
+        "name": "Publish [SMP_bot_commands]",
+        "topic": "SMP_bot_commands",
+        "qos": "0",
+        "retain": "false",
+        "broker": "54d32bed52c55736",
+        "x": 650,
+        "y": 1200,
+        "wires": []
+    },
+    {
+        "id": "smp_ui_flame_gas_sentinel",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "6f9efaa013e44635",
+        "name": "IR Flame & Hazardous Gas Sentinel Cards",
+        "order": 1,
+        "width": 12,
+        "height": 5,
+        "format": "<template>\n    <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-family: sans-serif;\">\n        <!-- Selective Auto Sentinel Interlocks -->\n        <div style=\"grid-column: span 2; background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155;\">\n            <div style=\"font-size: 11px; color: #94a3b8; font-weight: bold; text-transform: uppercase; margin-bottom: 6px;\">\n                🛡️ ระบบเฝ้าระวังอัตโนมัติเฉพาะส่วน (Sentinel Auto Interlocks)\n            </div>\n            <div style=\"display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;\">\n                <button @click=\"toggleAutoSub('auto_flame_sentinel')\" :style=\"getAutoBtnStyle(autoFlame)\">\n                    <span>🔥 เฝ้าระวังไฟ:</span>\n                    <span :style=\"getMiniBadge(autoFlame)\">{{ autoFlame ? '● ACTIVE' : '○ MUTED' }}</span>\n                </button>\n                <button @click=\"toggleAutoSub('auto_mq_gas_sentinel')\" :style=\"getAutoBtnStyle(autoGas)\">\n                    <span>💨 เฝ้าระวังแก๊ส:</span>\n                    <span :style=\"getMiniBadge(autoGas)\">{{ autoGas ? '● ACTIVE' : '○ MUTED' }}</span>\n                </button>\n                <button @click=\"toggleAutoSub('auto_pir_lighting')\" :style=\"getAutoBtnStyle(autoPir)\">\n                    <span>💡 ไฟคลัง PIR:</span>\n                    <span :style=\"getMiniBadge(autoPir)\">{{ autoPir ? '● ACTIVE' : '○ MUTED' }}</span>\n                </button>\n            </div>\n        </div>\n\n        <!-- IR FLAME SENSOR BADGE -->\n        <div :style=\"flameCardStyle\">\n            <div style=\"display: flex; justify-content: space-between; align-items: center;\">\n                <span style=\"font-size: 13px; color: #94a3b8; font-weight: bold; text-transform: uppercase;\">\n                    🔥 เซนเซอร์ตรวจจับเปลวไฟ (IR Flame)\n                </span>\n                <span :style=\"flameBadgeStyle\">\n                    {{ !node1Connected ? 'DISCONNECTED' : (hasFlame ? 'CRITICAL ALERT' : 'SECURE') }}\n                </span>\n            </div>\n            <div style=\"margin-top: 8px; display: flex; align-items: center; gap: 10px;\">\n                <span style=\"font-size: 26px;\">{{ !node1Connected ? '⚪' : (hasFlame ? '🚨' : '🛡️') }}</span>\n                <div>\n                    <div :style=\"{'font-size': '15px', 'font-weight': 'bold', 'color': flameTextColor}\">\n                        {{ flameStatusText }}\n                    </div>\n                    <div style=\"font-size: 11px; color: #94a3b8;\">\n                        {{ !node1Connected ? 'ยังไม่ได้รับสัญญาณจากฮาร์ดแวร์ / กรุณาจ่ายไฟเลี้ยงบอร์ด Node 1' : 'พินเซนเซอร์ดิจิทัล: FLAME_PIN (Active LOW)' }}\n                    </div>\n                </div>\n            </div>\n        </div>\n\n        <!-- MQ-2 GAS SENSOR REALTIME VALUE -->\n        <div :style=\"gasCardStyle\">\n            <div style=\"display: flex; justify-content: space-between; align-items: center;\">\n                <span style=\"font-size: 13px; color: #94a3b8; font-weight: bold; text-transform: uppercase;\">\n                    💨 เซนเซอร์แก๊สและควันไฟ (MQ-2)\n                </span>\n                <span :style=\"gasBadgeStyle\">\n                    {{ !node1Connected ? 'DISCONNECTED' : (gasRaw > 2500 ? 'GAS WARNING' : 'AIR SAFE') }}\n                </span>\n            </div>\n            <div style=\"margin-top: 8px; display: flex; justify-content: space-between; align-items: center;\">\n                <div>\n                    <div :style=\"{'font-size': '20px', 'font-weight': 'bold', 'color': !node1Connected ? '#94a3b8' : '#38bdf8'}\">\n                        {{ !node1Connected ? '--' : gasPpm }} <span style=\"font-size: 13px; color: #94a3b8;\">PPM</span>\n                    </div>\n                    <div style=\"font-size: 12px; color: #cbd5e1;\">\n                        ค่าอนาล็อกดิบ: <b>{{ !node1Connected ? '--' : gasRaw }}</b> / 4095 ADC\n                    </div>\n                </div>\n                <div style=\"text-align: right; font-size: 12px;\">\n                    <div :style=\"{'font-weight': 'bold', 'color': gasTextColor}\">\n                        {{ gasStatusText }}\n                    </div>\n                    <div style=\"color: #64748b; font-size: 11px;\">เกณฑ์เฝ้าระวัง: 2500 ADC</div>\n                </div>\n            </div>\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            node1Connected: false,\n            hasFlame: false,\n            gasRaw: 0,\n            gasPpm: 0,\n            autoFlame: true,\n            autoGas: true,\n            autoPir: true,\n            watchdog: null\n        }\n    },\n    computed: {\n        flameCardStyle() {\n            let borderColor = '#475569';\n            if (this.node1Connected) {\n                borderColor = this.hasFlame ? '#ef4444' : '#10b981';\n            }\n            return {\n                background: '#0f172a',\n                padding: '12px',\n                borderRadius: '8px',\n                border: '2px solid ' + borderColor,\n                transition: 'all 0.3s ease'\n            };\n        },\n        flameBadgeStyle() {\n            let bg = '#334155';\n            let fg = '#94a3b8';\n            if (this.node1Connected) {\n                bg = this.hasFlame ? '#ef4444' : '#10b981';\n                fg = '#ffffff';\n            }\n            return {\n                background: bg,\n                color: fg,\n                padding: '2px 8px',\n                borderRadius: '4px',\n                fontSize: '11px',\n                fontWeight: 'bold'\n            };\n        },\n        flameTextColor() {\n            if (!this.node1Connected) return '#94a3b8';\n            return this.hasFlame ? '#ef4444' : '#10b981';\n        },\n        flameStatusText() {\n            if (!this.node1Connected) return '⚪ รอสัญญาณเซนเซอร์ (ฮาร์ดแวร์ออฟไลน์)';\n            return this.hasFlame ? 'ตรวจพบเปลวไฟฉุกเฉิน (FLAME DETECTED!)' : 'ปลอดภัย ไม่พบเปลวไฟ (Normal)';\n        },\n        gasCardStyle() {\n            let borderColor = '#475569';\n            if (this.node1Connected) {\n                borderColor = this.gasRaw > 2500 ? '#f59e0b' : '#0284c7';\n            }\n            return {\n                background: '#0f172a',\n                padding: '12px',\n                borderRadius: '8px',\n                border: '2px solid ' + borderColor,\n                transition: 'all 0.3s ease'\n            };\n        },\n        gasBadgeStyle() {\n            let bg = '#334155';\n            let fg = '#94a3b8';\n            if (this.node1Connected) {\n                bg = this.gasRaw > 2500 ? '#f59e0b' : '#0284c7';\n                fg = '#ffffff';\n            }\n            return {\n                background: bg,\n                color: fg,\n                padding: '2px 8px',\n                borderRadius: '4px',\n                fontSize: '11px',\n                fontWeight: 'bold'\n            };\n        },\n        gasTextColor() {\n            if (!this.node1Connected) return '#94a3b8';\n            return this.gasRaw > 2500 ? '#f59e0b' : '#10b981';\n        },\n        gasStatusText() {\n            if (!this.node1Connected) return '⚪ รอสัญญาณเซนเซอร์ (ฮาร์ดแวร์ออฟไลน์)';\n            return this.gasRaw > 2500 ? '⚠️ เกินเกณฑ์มาตรฐาน' : '✅ บรรยากาศปกติ';\n        }\n    },\n    methods: {\n        toggleAutoSub(key) {\n            if (key === 'auto_flame_sentinel') this.autoFlame = !this.autoFlame;\n            if (key === 'auto_mq_gas_sentinel') this.autoGas = !this.autoGas;\n            if (key === 'auto_pir_lighting') this.autoPir = !this.autoPir;\n            const payload = {\n                command: \"set_auto_subsystems\",\n                target: \"all\",\n                auto_flame_sentinel: this.autoFlame,\n                auto_mq_gas_sentinel: this.autoGas,\n                auto_pir_lighting: this.autoPir\n            };\n            this.send({ payload: payload });\n        },\n        getAutoBtnStyle(active) {\n            return {\n                padding: '6px 8px',\n                background: active ? '#064e3b' : '#0f172a',\n                color: active ? '#ffffff' : '#94a3b8',\n                border: '1px solid ' + (active ? '#10b981' : '#475569'),\n                borderRadius: '5px',\n                cursor: 'pointer',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'space-between',\n                transition: 'all 0.2s ease',\n                fontSize: '11px',\n                fontWeight: 'bold'\n            };\n        },\n        getMiniBadge(active) {\n            return {\n                padding: '2px 5px',\n                borderRadius: '3px',\n                fontSize: '9px',\n                fontWeight: 'bold',\n                background: active ? '#10b981' : '#334155',\n                color: active ? '#000000' : '#94a3b8'\n            };\n        }\n    },\n    watch: {\n        msg: function(newMsg) {\n            if (!newMsg || !newMsg.payload) return;\n            const p = newMsg.payload;\n            if (p.node === 'Node1_Safety' || p.flame !== undefined || p.mq2_raw !== undefined) {\n                this.node1Connected = true;\n                if (p.flame !== undefined) this.hasFlame = !!p.flame;\n                if (p.mq2_raw !== undefined) {\n                    this.gasRaw = Number(p.mq2_raw);\n                    this.gasPpm = Math.round(this.gasRaw * 1.25);\n                }\n                \n                clearTimeout(this.watchdog);\n                this.watchdog = setTimeout(() => {\n                    this.node1Connected = false;\n                }, 15000);\n            }\n            if (p.auto_flame_sentinel !== undefined) this.autoFlame = !!p.auto_flame_sentinel;\n            if (p.auto_mq_gas_sentinel !== undefined) this.autoGas = !!p.auto_mq_gas_sentinel;\n            if (p.auto_pir_lighting !== undefined) this.autoPir = !!p.auto_pir_lighting;\n        }\n    }\n}\n</script>",
+        "templateScope": "local",
+        "x": 650,
+        "y": 1450,
+        "wires": [
+            [
+                "smp_mqtt_out_commands"
+            ]
+        ],
+        "passthru": false
+    },
+    {
+        "id": "smp_ui_servo_console",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "group_p3_guard",
+        "name": "Manual Radar Servo Control Station",
+        "order": 1,
+        "width": 12,
+        "height": 7,
+        "format": "<template>\n    <div style=\"background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #334155; font-family: sans-serif; display: flex; flex-direction: column; gap: 12px;\">\n        <div style=\"display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 6px;\">\n            <div style=\"display: flex; align-items: center; gap: 8px;\">\n                <span style=\"font-size: 16px;\">📡</span>\n                <span style=\"font-weight: bold; color: #a855f7; font-size: 14px; text-transform: uppercase;\">\n                    Radar Servo SG90 & Ultrasonic Station (TFT Mode 2 Parity)\n                </span>\n            </div>\n            <div :style=\"radarBadgeStyle\">\n                {{ !isSysOn ? '● SYSTEM OFF (PARKED 0°)' : (isAutoSweep ? '● AUTO SWEEP' : '● MANUAL HOLD') }}\n            </div>\n        </div>\n        <!-- Intruder Radar Alert Banner -->\n        <div v-if=\"intruderAlert\" style=\"background: rgba(239, 68, 68, 0.25); border: 2px solid #ef4444; border-radius: 6px; padding: 12px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);\">\n            <div style=\"display: flex; align-items: center; gap: 10px;\">\n                <span style=\"font-size: 24px;\">⚠️</span>\n                <div>\n                    <div style=\"color: #ef4444; font-weight: bold; font-size: 13px;\">\n                        ⚠️ ตรวจพบสิ่งกีดขวางในระยะวิกฤต! เรดาร์หยุดกวาดที่มุม {{ currentAngle }}° ระยะ {{ currentDist }} cm\n                    </div>\n                    <div style=\"color: #fca5a5; font-size: 11px;\">\n                        HC-SR04 Radar Intruder Lockout ทำงาน (กรุณากรอกรหัส PIN หรือแตะบัตร RFID เพื่อปลดล็อกที่ Tab 5)\n                    </div>\n                </div>\n            </div>\n            <div style=\"background: #ef4444; color: white; font-weight: bold; font-size: 11px; padding: 4px 8px; border-radius: 4px;\">\n                RADAR HALTED\n            </div>\n        </div>\n\n\n        <!-- Telemetry readout: Live Angle & Live Distance side-by-side -->\n        <div style=\"display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;\">\n            <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155;\">\n                <div style=\"font-size: 11px; color: #94a3b8; text-transform: uppercase;\">มุมองศาปัจจุบัน (Servo Angle)</div>\n                <div style=\"font-size: 22px; font-weight: bold; color: #a855f7;\">\n                    {{ currentAngle }} <span style=\"font-size: 12px; color: #cbd5e1;\">deg (องศา)</span>\n                </div>\n            </div>\n\n            <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155;\">\n                <div style=\"font-size: 11px; color: #94a3b8; text-transform: uppercase;\">ระยะวัตถุตรวจจับ (Ultrasonic Distance)</div>\n                <div style=\"font-size: 22px; font-weight: bold; color: #38bdf8;\">\n                    {{ currentDist }} <span style=\"font-size: 12px; color: #cbd5e1;\">cm (เซนติเมตร)</span>\n                </div>\n            </div>\n\n            <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155; display: flex; flex-direction: column; justify-content: center;\">\n                <div style=\"font-size: 11px; color: #94a3b8; text-transform: uppercase; margin-bottom: 4px;\">กรอกมุมองศา (# Confirm)</div>\n                <div style=\"display: flex; gap: 6px;\">\n                    <input type=\"number\" min=\"0\" max=\"180\" step=\"1\" v-model.number=\"inputAngle\"\n                           placeholder=\"0-180\"\n                           style=\"width: 70px; background: #0f172a; color: #a855f7; border: 1px solid #a855f7; border-radius: 5px; padding: 5px; text-align: center; font-weight: bold; font-size: 14px;\" />\n                    <button @click=\"applyAngle\"\n                            style=\"flex: 1; padding: 6px 10px; background: #7e22ce; color: #ffffff; border: 1px solid #a855f7; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 12px; box-shadow: 0 0 10px rgba(168, 85, 247, 0.4);\">\n                        🎯 ยืนยัน (#)\n                    </button>\n                </div>\n            </div>\n        </div>\n\n        <!-- TFT Keypad Jog Controls: Fine Jog [C] -15 / [D] +15 and Coarse [4] -45 / [5] +45 -->\n        <div>\n            <div style=\"font-size: 11px; color: #94a3b8; margin-bottom: 6px; font-weight: bold; text-transform: uppercase;\">\n                🕹️ ปุ่มหมุนแบบสเต็ป (TFT Keypad Jog Parity)\n            </div>\n            <div style=\"display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px;\">\n                <button @click=\"jog(-45)\" style=\"padding: 8px; background: #1e293b; color: #38bdf8; border: 1px solid #0284c7; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 12px;\">\n                    ⏪ -45° (ปุ่ม 4)\n                </button>\n                <button @click=\"jog(-15)\" style=\"padding: 8px; background: #1e293b; color: #38bdf8; border: 1px solid #0284c7; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 12px;\">\n                    ◀ -15° (ปุ่ม C)\n                </button>\n                <button @click=\"jog(15)\" style=\"padding: 8px; background: #1e293b; color: #38bdf8; border: 1px solid #0284c7; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 12px;\">\n                    +15° ▶ (ปุ่ม D)\n                </button>\n                <button @click=\"jog(45)\" style=\"padding: 8px; background: #1e293b; color: #38bdf8; border: 1px solid #0284c7; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 12px;\">\n                    +45° ⏩ (ปุ่ม 5)\n                </button>\n            </div>\n        </div>\n\n        <!-- Angle Presets: 0, 45, 90, 135, 180 -->\n        <div style=\"display: flex; gap: 8px;\">\n            <button @click=\"setPreset(0)\" :style=\"presetStyle(0)\">0° (ซ้ายสุด)</button>\n            <button @click=\"setPreset(45)\" :style=\"presetStyle(45)\">45°</button>\n            <button @click=\"setPreset(90)\" :style=\"presetStyle(90)\">90° (ตรงกลาง)</button>\n            <button @click=\"setPreset(135)\" :style=\"presetStyle(135)\">135°</button>\n            <button @click=\"setPreset(180)\" :style=\"presetStyle(180)\">180° (ขวาสุด)</button>\n        </div>\n\n        <!-- Auto Sweep Toggle Button -->\n        <div>\n            <button @click=\"toggleSweep\" :style=\"sweepBtnStyle\">\n                <span style=\"font-size: 14px;\">🔄</span>\n                <span>{{ isAutoSweep ? 'ปิดโหมดกวาดอัตโนมัติ (สลับเป็น MANUAL HOLD)' : 'เปิดโหมดกวาดเรดาร์อัตโนมัติ (AUTO SWEEP)' }}</span>\n            </button>\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            isSysOn: false,\n            currentAngle: 0,\n            inputAngle: 0,\n            currentDist: 0,\n            isAutoSweep: true,\n            intruderAlert: false\n        }\n    },\n    computed: {\n        radarBadgeStyle() {\n            return {\n                padding: '3px 8px',\n                borderRadius: '4px',\n                fontSize: '11px',\n                fontWeight: 'bold',\n                background: this.isAutoSweep ? 'rgba(234, 179, 8, 0.2)' : 'rgba(168, 85, 247, 0.2)',\n                color: this.isAutoSweep ? '#eab308' : '#a855f7',\n                border: '1px solid ' + (this.isAutoSweep ? '#eab308' : '#a855f7')\n            };\n        },\n        sweepBtnStyle() {\n            return {\n                width: '100%',\n                padding: '9px 12px',\n                background: this.isAutoSweep ? '#7e22ce' : '#1e293b',\n                color: this.isAutoSweep ? '#ffffff' : '#cbd5e1',\n                border: '1px solid ' + (this.isAutoSweep ? '#a855f7' : '#475569'),\n                borderRadius: '6px',\n                fontWeight: 'bold',\n                cursor: 'pointer',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'center',\n                gap: '8px',\n                fontSize: '12px'\n            };\n        }\n    },\n    methods: {\n        presetStyle(deg) {\n            const active = this.currentAngle === deg;\n            return {\n                flex: 1,\n                padding: '6px 2px',\n                background: active ? '#a855f7' : '#1e293b',\n                color: active ? '#ffffff' : '#cbd5e1',\n                border: '1px solid ' + (active ? '#a855f7' : '#334155'),\n                borderRadius: '4px',\n                fontWeight: 'bold',\n                fontSize: '11px',\n                cursor: 'pointer'\n            };\n        },\n        applyAngle() {\n            this.isAutoSweep = false;\n            if (this.inputAngle < 0) this.inputAngle = 0;\n            if (this.inputAngle > 180) this.inputAngle = 180;\n            this.currentAngle = this.inputAngle;\n            this.sendAngle();\n        },\n        jog(delta) {\n            this.isAutoSweep = false;\n            let next = this.currentAngle + delta;\n            if (next < 0) next = 0;\n            if (next > 180) next = 180;\n            this.currentAngle = next;\n            this.inputAngle = next;\n            this.sendAngle();\n        },\n        setPreset(deg) {\n            this.isAutoSweep = false;\n            this.currentAngle = deg;\n            this.inputAngle = deg;\n            this.sendAngle();\n        },\n        sendAngle() {\n            if (!this.isSysOn) return;\n            this.send({\n                payload: {\n                    command: \"set_servo\",\n                    value: this.currentAngle,\n                    angle: this.currentAngle,\n                    target: \"Node1\"\n                }\n            });\n        },\n        toggleSweep() {\n            if (!this.isSysOn) return;\n            this.isAutoSweep = !this.isAutoSweep;\n            this.send({\n                payload: {\n                    command: \"set_auto_subsystems\",\n                    target: \"all\",\n                    auto_radar_servo: this.isAutoSweep\n                }\n            });\n        }\n    },\n    watch: {\n        msg: function(newMsg) {\n            if (!newMsg || !newMsg.payload) return;\n            const p = newMsg.payload;\n            if (p.intruder_alert !== undefined) this.intruderAlert = !!p.intruder_alert;\n            if (p.command === \"radar_alert\") {\n                this.intruderAlert = true;\n                if (p.angle !== undefined) this.currentAngle = Number(p.angle);\n                if (p.dist !== undefined) this.currentDist = Number(p.dist);\n            }\n            if (p.command === \"radar_cleared\" || p.command === \"unlock_warehouse\") this.intruderAlert = false;\n            if (p.command === \"sys_on\") this.isSysOn = true;\n            if (p.command === \"sys_off\") {\n                this.isSysOn = false;\n                this.currentAngle = 0;\n            }\n            if (p.sys_online !== undefined) {\n                this.isSysOn = !!p.sys_online;\n                if (!this.isSysOn) this.currentAngle = 0;\n            }\n            if (p.sys_enabled !== undefined && p.sys_online === undefined) {\n                this.isSysOn = !!p.sys_enabled;\n                if (!this.isSysOn) this.currentAngle = 0;\n            }\n            if (p.radar_angle !== undefined) {\n                this.currentAngle = Number(p.radar_angle);\n            }\n            if (p.distance !== undefined) {\n                this.currentDist = Number(p.distance);\n            }\n            if (p.auto_radar_servo !== undefined && p.node !== 'Node2_Environment') {\n                this.isAutoSweep = !!p.auto_radar_servo;\n            }\n        }\n    }\n}\n</script>",
+        "templateScope": "local",
+        "x": 300,
+        "y": 1350,
+        "wires": [
+            [
+                "smp_mqtt_out_commands"
+            ]
+        ],
+        "passthru": false
+    },
+    {
+        "id": "smp_ui_threshold_station",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "776b45c7d0694208",
+        "name": "Unified Threshold Station",
+        "order": 1,
+        "width": 6,
+        "height": 7,
+        "format": "<template>\n    <div style=\"background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #334155; font-family: sans-serif; display: flex; flex-direction: column; gap: 14px;\">\n        <div style=\"font-size: 13px; font-weight: bold; color: #38bdf8; text-transform: uppercase; border-bottom: 1px solid #1e293b; padding-bottom: 6px;\">\n            ⚙️ กำหนดค่าเกณฑ์วิกฤตอัตโนมัติ (Automated Setpoints Console)\n        </div>\n\n        <!-- Fan Temperature Setpoint (NO SLIDERS!) -->\n        <div style=\"background: #1e293b; padding: 12px; border-radius: 6px; border: 1px solid #334155;\">\n            <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;\">\n                <span style=\"font-weight: bold; color: #38bdf8; font-size: 13px;\">\n                    🌡️ เกณฑ์อุณหภูมิเปิดพัดลม (Fan Temp Limit)\n                </span>\n                <span style=\"font-size: 12px; color: #cbd5e1;\">\n                    ค่าปัจจุบัน: <b style=\"color: #38bdf8; font-size: 15px;\">{{ currentTempLimit }}</b> °C\n                </span>\n            </div>\n            \n            <div style=\"display: flex; gap: 8px; align-items: center;\">\n                <input type=\"number\" min=\"20\" max=\"60\" step=\"0.5\" v-model.number=\"tempInput\"\n                       placeholder=\"กรอกตัวเลข เช่น 40.0\"\n                       style=\"flex: 1; background: #0f172a; color: #38bdf8; border: 1px solid #0284c7; border-radius: 5px; padding: 8px; font-weight: bold; font-size: 14px;\" />\n                <button @click=\"applyTemp\"\n                        style=\"padding: 8px 16px; background: #0284c7; color: #ffffff; border: 1px solid #38bdf8; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap; box-shadow: 0 0 10px rgba(2, 132, 199, 0.4);\">\n                    💾 กดยืนยันตั้งค่า\n                </button>\n            </div>\n            <div style=\"font-size: 11px; color: #94a3b8; margin-top: 6px;\">\n                ช่วงค่าที่แนะนำ: 20.0 °C ถึง 60.0 °C (พัดลมจะทำงานทันทีเมื่ออุณหภูมิสูงกว่าเกณฑ์)\n            </div>\n        </div>\n\n        <!-- Soil Moisture Setpoint (NO SLIDERS!) -->\n        <div style=\"background: #1e293b; padding: 12px; border-radius: 6px; border: 1px solid #334155;\">\n            <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;\">\n                <span style=\"font-weight: bold; color: #10b981; font-size: 13px;\">\n                    🌱 เกณฑ์ความชื้นดินเปิดปั๊มน้ำ (Soil Moisture Limit)\n                </span>\n                <span style=\"font-size: 12px; color: #cbd5e1;\">\n                    ค่าปัจจุบัน: <b style=\"color: #10b981; font-size: 15px;\">{{ currentSoilLimit }}</b> ADC\n                </span>\n            </div>\n            \n            <div style=\"display: flex; gap: 8px; align-items: center;\">\n                <input type=\"number\" min=\"500\" max=\"4000\" step=\"50\" v-model.number=\"soilInput\"\n                       placeholder=\"กรอกตัวเลข เช่น 3000\"\n                       style=\"flex: 1; background: #0f172a; color: #10b981; border: 1px solid #10b981; border-radius: 5px; padding: 8px; font-weight: bold; font-size: 14px;\" />\n                <button @click=\"applySoil\"\n                        style=\"padding: 8px 16px; background: #059669; color: #ffffff; border: 1px solid #10b981; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap; box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);\">\n                    💾 กดยืนยันตั้งค่า\n                </button>\n            </div>\n            <div style=\"font-size: 11px; color: #94a3b8; margin-top: 6px;\">\n                ช่วงค่าที่แนะนำ: 500 ถึง 4000 ADC (ปั๊มน้ำจะเริ่มทำงานอัตโนมัติเมื่อดินแห้งเกินเกณฑ์)\n            </div>\n        </div>\n\n        <!-- Feedback alert -->\n        <div v-if=\"feedbackMsg\" style=\"padding: 8px 12px; background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; border-radius: 6px; color: #10b981; font-size: 12px; font-weight: bold;\">\n            {{ feedbackMsg }}\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            currentTempLimit: 40.0,\n            tempInput: 40.0,\n            currentSoilLimit: 3000,\n            soilInput: 3000,\n            feedbackMsg: \"\"\n        };\n    },\n    methods: {\n        applyTemp() {\n            if (this.tempInput < 20) this.tempInput = 20;\n            if (this.tempInput > 60) this.tempInput = 60;\n            this.currentTempLimit = this.tempInput;\n            this.send({\n                payload: {\n                    command: \"set_temp_limit\",\n                    value: this.currentTempLimit,\n                    target: \"Node2\"\n                }\n            });\n            this.showFeedback(\"✅ บันทึกเกณฑ์อุณหภูมิ \" + this.currentTempLimit + \" °C ส่งตรงไป Node 2 เรียบร้อยแล้ว\");\n        },\n        applySoil() {\n            if (this.soilInput < 500) this.soilInput = 500;\n            if (this.soilInput > 4000) this.soilInput = 4000;\n            this.currentSoilLimit = this.soilInput;\n            this.send({\n                payload: {\n                    command: \"set_soil_limit\",\n                    value: this.currentSoilLimit,\n                    target: \"Node2\"\n                }\n            });\n            this.showFeedback(\"✅ บันทึกเกณฑ์ความชื้น \" + this.currentSoilLimit + \" ADC ส่งตรงไป Node 2 เรียบร้อยแล้ว\");\n        },\n        showFeedback(msg) {\n            this.feedbackMsg = msg;\n            setTimeout(() => {\n                this.feedbackMsg = \"\";\n            }, 4000);\n        }\n    },\n    watch: {\n        msg: function(newMsg) {\n            if (!newMsg || !newMsg.payload) return;\n            const p = newMsg.payload;\n            if (p.command === 'set_temp_limit' && p.value !== undefined) {\n                this.currentTempLimit = Number(p.value);\n                this.tempInput = Number(p.value);\n            }\n            if (p.command === 'set_soil_limit' && p.value !== undefined) {\n                this.currentSoilLimit = Number(p.value);\n                this.soilInput = Number(p.value);\n            }\n            if (p.temp_limit !== undefined) {\n                this.currentTempLimit = Number(p.temp_limit);\n                this.tempInput = Number(p.temp_limit);\n            }\n            if (p.soil_limit !== undefined) {\n                this.currentSoilLimit = Number(p.soil_limit);\n                this.soilInput = Number(p.soil_limit);\n            }\n        }\n    }\n};\n</script>",
+        "templateScope": "local",
+        "className": "",
+        "x": 300,
+        "y": 1050,
+        "wires": [
+            [
+                "smp_mqtt_out_commands"
+            ]
+        ],
+        "passthru": false
+    },
+    {
+        "id": "smp_ui_stepper_rpm_station",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "a6cb650d37d54eaf",
+        "name": "Conveyor Stepper Speed Station",
+        "order": 2,
+        "width": 6,
+        "height": 7,
+        "format": "<template>\n    <div style=\"background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #334155; font-family: sans-serif; display: flex; flex-direction: column; gap: 12px;\">\n        <div style=\"display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 6px;\">\n            <div style=\"display: flex; align-items: center; gap: 8px;\">\n                <span style=\"font-size: 16px;\">⚙️</span>\n                <span style=\"font-weight: bold; color: #f59e0b; font-size: 14px; text-transform: uppercase;\">\n                    Conveyor Stepper Motor (TFT Mode 3 Parity)\n                </span>\n            </div>\n            <div :style=\"motorStatusBadge\">\n                {{ isRunning ? '● RUNNING' : '● STOPPED' }}\n            </div>\n        </div>\n\n        <!-- Section 1: RPM Speed Display & Numeric Input (NO SLIDERS!) -->\n        <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;\">\n            <div>\n                <div style=\"font-size: 11px; color: #94a3b8; text-transform: uppercase;\">ความเร็วรอบปัจจุบัน (Current Speed)</div>\n                <div style=\"font-size: 22px; font-weight: bold; color: #f59e0b;\">\n                    {{ currentRpm }} <span style=\"font-size: 13px; color: #cbd5e1;\">RPM (รอบ/นาที)</span>\n                </div>\n            </div>\n\n            <div style=\"display: flex; align-items: center; gap: 6px;\">\n                <input type=\"number\" min=\"1\" max=\"12\" step=\"1\" v-model.number=\"inputRpm\"\n                       placeholder=\"1-12\"\n                       style=\"width: 70px; background: #0f172a; color: #f59e0b; border: 1px solid #f59e0b; border-radius: 5px; padding: 6px; text-align: center; font-weight: bold; font-size: 15px;\" />\n                <button @click=\"applyRpm\"\n                        style=\"padding: 7px 12px; background: #b45309; color: #ffffff; border: 1px solid #f59e0b; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 12px; box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);\">\n                    ⚙️ กดยืนยัน (#)\n                </button>\n            </div>\n        </div>\n\n        <!-- Section 2: Direction Control (Tactile Push Buttons, NO toggle switch!) -->\n        <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155;\">\n            <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;\">\n                <span style=\"font-size: 12px; color: #94a3b8; font-weight: bold; text-transform: uppercase;\">\n                    🔄 ทิศทางหมุนสายพาน (Direction - ปุ่ม B)\n                </span>\n                <span :style=\"{color: isDirCw ? '#0284c7' : '#ec4899', fontSize: '11px', fontWeight: 'bold'}\">\n                    {{ isDirCw ? '● CLOCKWISE (CW)' : '● COUNTER-CW (CCW)' }}\n                </span>\n            </div>\n            <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 8px;\">\n                <button @click=\"setDir(true)\" :style=\"dirBtnStyle(true)\">\n                    <span>🔄 ตามเข็ม (CW)</span>\n                </button>\n                <button @click=\"setDir(false)\" :style=\"dirBtnStyle(false)\">\n                    <span>🔃 ทวนเข็ม (CCW)</span>\n                </button>\n            </div>\n        </div>\n\n        <!-- Section 3: Continuous Run / Stop Buttons (TFT Mode 3 [C] START/STOP Parity) -->\n        <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 10px;\">\n            <button @click=\"startMotor\" :style=\"startBtnStyle\">\n                <span style=\"font-size: 16px;\">▶️</span>\n                <span>เริ่มหมุนต่อเนื่อง (START)</span>\n            </button>\n            <button @click=\"stopMotor\" :style=\"stopBtnStyle\">\n                <span style=\"font-size: 16px;\">⏹️</span>\n                <span>หยุดหมุนทันที (STOP)</span>\n            </button>\n        </div>\n\n        <!-- Section 4: Jog Stepping Controls (45 deg / 90 deg) -->\n        <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 10px;\">\n            <button @click=\"jogSteps(256)\"\n                    style=\"padding: 9px; background: #0284c7; color: #ffffff; border: 1px solid #38bdf8; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 6px;\">\n                <span>⏩</span>\n                <span>หมุนขยับ 45° (256 สเต็ป)</span>\n            </button>\n            <button @click=\"jogSteps(512)\"\n                    style=\"padding: 9px; background: #0284c7; color: #ffffff; border: 1px solid #38bdf8; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 6px;\">\n                <span>⏭️</span>\n                <span>หมุนเลื่อนช่อง 90° (512 สเต็ป)</span>\n            </button>\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            currentRpm: 10,\n            inputRpm: 10,\n            isDirCw: true,\n            isRunning: false\n        }\n    },\n    computed: {\n        motorStatusBadge() {\n            return {\n                padding: '3px 8px',\n                borderRadius: '4px',\n                fontSize: '11px',\n                fontWeight: 'bold',\n                background: this.isRunning ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)',\n                color: this.isRunning ? '#10b981' : '#ef4444',\n                border: '1px solid ' + (this.isRunning ? '#10b981' : '#ef4444')\n            };\n        },\n        startBtnStyle() {\n            return {\n                padding: '10px 12px',\n                background: this.isRunning ? '#10b981' : '#065f46',\n                color: '#ffffff',\n                border: '1px solid #10b981',\n                borderRadius: '6px',\n                fontWeight: 'bold',\n                cursor: 'pointer',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'center',\n                gap: '8px',\n                fontSize: '12px',\n                boxShadow: this.isRunning ? '0 0 12px rgba(16, 185, 129, 0.5)' : 'none'\n            };\n        },\n        stopBtnStyle() {\n            return {\n                padding: '10px 12px',\n                background: !this.isRunning ? '#ef4444' : '#991b1b',\n                color: '#ffffff',\n                border: '1px solid #ef4444',\n                borderRadius: '6px',\n                fontWeight: 'bold',\n                cursor: 'pointer',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'center',\n                gap: '8px',\n                fontSize: '12px',\n                boxShadow: !this.isRunning ? 'none' : '0 0 12px rgba(239, 68, 68, 0.5)'\n            };\n        }\n    },\n    methods: {\n        dirBtnStyle(isCw) {\n            const active = this.isDirCw === isCw;\n            return {\n                padding: '8px',\n                background: active ? (isCw ? '#0284c7' : '#db2777') : '#0f172a',\n                color: active ? '#ffffff' : '#94a3b8',\n                border: '1px solid ' + (active ? (isCw ? '#38bdf8' : '#f472b6') : '#334155'),\n                borderRadius: '5px',\n                fontWeight: 'bold',\n                cursor: 'pointer',\n                fontSize: '12px',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'center',\n                gap: '6px'\n            };\n        },\n        applyRpm() {\n            if (this.inputRpm < 1) this.inputRpm = 1;\n            if (this.inputRpm > 12) this.inputRpm = 12;\n            this.currentRpm = this.inputRpm;\n            this.send({\n                payload: {\n                    command: \"stepper_speed\",\n                    value: this.currentRpm,\n                    target: \"Node3\"\n                }\n            });\n        },\n        setDir(cw) {\n            this.isDirCw = cw;\n            if (this.isRunning) {\n                this.startMotor();\n            }\n        },\n        startMotor() {\n            this.isRunning = true;\n            const param = this.isDirCw ? \"RUN_CW\" : \"RUN_CCW\";\n            this.send({\n                payload: {\n                    command: \"stepper_run\",\n                    value: param,\n                    target: \"Node3\"\n                }\n            });\n        },\n        stopMotor() {\n            this.isRunning = false;\n            this.send({\n                payload: {\n                    command: \"stepper_run\",\n                    value: 0,\n                    target: \"Node3\"\n                }\n            });\n        },\n        jogSteps(steps) {\n            this.send({\n                payload: {\n                    command: \"stepper_run\",\n                    value: steps,\n                    target: \"Node3\"\n                }\n            });\n        }\n    }\n}\n</script>",
+        "templateScope": "local",
+        "className": "",
+        "x": 300,
+        "y": 760,
+        "wires": [
+            [
+                "smp_mqtt_out_commands"
+            ]
+        ],
+        "passthru": false
+    },
+    {
+        "id": "smp_ui_p1_control_console",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "f2cf91f2db744e5f",
+        "name": "Industrial Control & Safety Interlocks Console",
+        "order": 1,
+        "width": 6,
+        "height": 8,
+        "format": "<template>\n    <div style=\"background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #334155; font-family: sans-serif; display: flex; flex-direction: column; gap: 12px;\">\n        <!-- Row 1: System Master ON/OFF -->\n        <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 10px;\">\n            <button @click=\"cmdSysOn\" :style=\"getSysBtnStyle(true)\">\n                <span style=\"font-size: 16px;\">⚡</span>\n                <span>เปิดระบบหลัก (SYSTEM ON)</span>\n            </button>\n            <button @click=\"cmdSysOff\" :style=\"getSysBtnStyle(false)\">\n                <span style=\"font-size: 16px;\">⭕</span>\n                <span>ปิดระบบหลัก (SYSTEM OFF)</span>\n            </button>\n        </div>\n\n        <!-- Row 2: Emergency Stop & Reset -->\n        <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 10px;\">\n            <button @click=\"cmdEmergencyStop\" :style=\"getEmgBtnStyle(true)\">\n                <span style=\"font-size: 16px;\">🚨</span>\n                <span>EMERGENCY STOP (ตัดฉุกเฉิน)</span>\n            </button>\n            <button @click=\"cmdResetEmergency\" :style=\"getEmgBtnStyle(false)\">\n                <span style=\"font-size: 16px;\">🔄</span>\n                <span>RESET EMERGENCY (ปลดล็อค)</span>\n            </button>\n        </div>\n\n        <!-- Row 3: Operation Mode (NO toggle switch! Tactile Segmented Push Buttons) -->\n        <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155;\">\n            <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;\">\n                <span style=\"font-size: 12px; color: #94a3b8; font-weight: bold; text-transform: uppercase;\">\n                    ⚙️ โหมดการทำงานระบบ (Operation Mode)\n                </span>\n                <span :style=\"{color: isAutoMode ? '#10b981' : '#38bdf8', fontSize: '11px', fontWeight: 'bold'}\">\n                    {{ isAutoMode ? '● AUTO ACTIVE' : '● MANUAL OVERRIDE' }}\n                </span>\n            </div>\n            <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 8px;\">\n                <button @click=\"setMode(false)\" :style=\"getModeBtnStyle(false)\">\n                    <span style=\"font-size: 14px;\">⚙️</span>\n                    <span>MANUAL MODE</span>\n                </button>\n                <button @click=\"setMode(true)\" :style=\"getModeBtnStyle(true)\">\n                    <span style=\"font-size: 14px;\">🤖</span>\n                    <span>AUTO PILOT</span>\n                </button>\n            </div>\n        </div>\n\n        <!-- Row 4: Warehouse Vault Lock (NO toggle switch! Tactile Segmented Push Buttons) -->\n        <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155;\">\n            <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;\">\n                <span style=\"font-size: 12px; color: #94a3b8; font-weight: bold; text-transform: uppercase;\">\n                    🛡️ ระบบล็อคดาวน์คลังสินค้า (Warehouse Vault Lock)\n                </span>\n                <span :style=\"{color: isLocked ? '#ef4444' : '#10b981', fontSize: '11px', fontWeight: 'bold'}\">\n                    {{ isLocked ? '● LOCKED DOWN' : '● SECURE UNLOCKED' }}\n                </span>\n            </div>\n            <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 8px;\">\n                <button @click=\"setLock(false)\" :style=\"getLockBtnStyle(false)\">\n                    <span style=\"font-size: 14px;\">🔓</span>\n                    <span>UNLOCKED (ปกติ)</span>\n                </button>\n                <button @click=\"setLock(true)\" :style=\"getLockBtnStyle(true)\">\n                    <span style=\"font-size: 14px;\">🔒</span>\n                    <span>LOCKED (ล็อคดาวน์)</span>\n                </button>\n            </div>\n        </div>\n\n        <!-- Row 5: LINE Notifications Toggle (Mute/Unmute to save quota) -->\n        <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155;\">\n            <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;\">\n                <span style=\"font-size: 12px; color: #94a3b8; font-weight: bold; text-transform: uppercase;\">\n                    📲 การแจ้งเตือน LINE บอท (LINE Notifications)\n                </span>\n                <span :style=\"{color: isLineNotifyEnabled ? '#10b981' : '#f59e0b', fontSize: '11px', fontWeight: 'bold'}\">\n                    {{ isLineNotifyEnabled ? '● LINE ON (รับข้อความ)' : '● LINE MUTED (ปิดชั่วคราว)' }}\n                </span>\n            </div>\n            <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 8px;\">\n                <button @click=\"setLineNotify(true)\" :style=\"getLineNotifyBtnStyle(true)\">\n                    <span style=\"font-size: 14px;\">🔔</span>\n                    <span>เปิดแจ้งเตือน LINE (LINE ON)</span>\n                </button>\n                <button @click=\"setLineNotify(false)\" :style=\"getLineNotifyBtnStyle(false)\">\n                    <span style=\"font-size: 14px;\">🔕</span>\n                    <span>ปิดแจ้งเตือน LINE (MUTED)</span>\n                </button>\n            </div>\n        </div>\n\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            isSysOn: false,\n            isEmergency: false,\n            isAutoMode: false,\n            isLocked: false,\n            isLineNotifyEnabled: true\n        }\n    },\n    methods: {\n        cmdSysOn() {\n            if (this.isEmergency) return;\n            this.isSysOn = true;\n            this.send({ payload: { command: \"sys_on\", target: \"all\" } });\n        },\n        cmdSysOff() {\n            this.isSysOn = false;\n            this.isAutoMode = false;\n            this.send({ payload: { command: \"sys_off\", target: \"all\" } });\n        },\n        cmdEmergencyStop() {\n            this.isEmergency = true;\n            this.isSysOn = false;\n            this.isAutoMode = false;\n            this.send({ payload: { command: \"emergency_shutdown\", target: \"Node1\" } });\n        },\n        cmdResetEmergency() {\n            this.isEmergency = false;\n            this.isSysOn = false;\n            this.isAutoMode = false;\n            this.send({ payload: { command: \"reset_emergency\", target: \"Node1\" } });\n        },\n        setMode(auto) {\n            if (auto && !this.isSysOn) return;\n            this.isAutoMode = auto;\n            const cmd = auto ? \"auto_on\" : \"auto_off\";\n            this.send({ payload: { command: cmd, target: \"all\" } });\n        },\n        setLock(lock) {\n            this.isLocked = lock;\n            const cmd = lock ? \"lock_warehouse\" : \"unlock_warehouse\";\n            this.send({ payload: { command: cmd, target: \"all\" } });\n        },\n        getSysBtnStyle(onBtn) {\n            const active = onBtn ? this.isSysOn : !this.isSysOn;\n            return {\n                padding: '9px 12px',\n                background: active ? (onBtn ? '#10b981' : '#ef4444') : '#1e293b',\n                color: active ? '#ffffff' : (onBtn ? '#10b981' : '#94a3b8'),\n                border: '1px solid ' + (onBtn ? '#10b981' : '#64748b'),\n                borderRadius: '6px',\n                fontWeight: 'bold',\n                cursor: 'pointer',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'center',\n                gap: '8px',\n                fontSize: '12px',\n                boxShadow: active ? ('0 0 10px ' + (onBtn ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.4)')) : 'none',\n                transition: 'all 0.2s ease'\n            };\n        },\n        getEmgBtnStyle(isStop) {\n            if (isStop) {\n                return {\n                    padding: '9px 12px',\n                    background: this.isEmergency ? '#dc2626' : '#991b1b',\n                    color: '#ffffff',\n                    border: '1px solid #ef4444',\n                    borderRadius: '6px',\n                    fontWeight: 'bold',\n                    cursor: 'pointer',\n                    display: 'flex',\n                    alignItems: 'center',\n                    justifyContent: 'center',\n                    gap: '8px',\n                    fontSize: '12px',\n                    boxShadow: this.isEmergency ? '0 0 15px rgba(239, 68, 68, 0.8)' : 'none',\n                    transition: 'all 0.2s ease'\n                };\n            } else {\n                return {\n                    padding: '9px 12px',\n                    background: '#1e293b',\n                    color: '#f59e0b',\n                    border: '1px solid #f59e0b',\n                    borderRadius: '6px',\n                    fontWeight: 'bold',\n                    cursor: 'pointer',\n                    display: 'flex',\n                    alignItems: 'center',\n                    justifyContent: 'center',\n                    gap: '8px',\n                    fontSize: '12px',\n                    transition: 'all 0.2s ease'\n                };\n            }\n        },\n        getModeBtnStyle(isAuto) {\n            const active = this.isAutoMode === isAuto;\n            return {\n                padding: '8px 10px',\n                background: active ? (isAuto ? '#10b981' : '#0284c7') : '#0f172a',\n                color: active ? '#ffffff' : '#94a3b8',\n                border: '1px solid ' + (active ? (isAuto ? '#10b981' : '#38bdf8') : '#334155'),\n                borderRadius: '5px',\n                fontWeight: 'bold',\n                cursor: 'pointer',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'center',\n                gap: '6px',\n                fontSize: '12px',\n                boxShadow: active ? ('0 0 8px ' + (isAuto ? 'rgba(16, 185, 129, 0.4)' : 'rgba(2, 132, 199, 0.4)')) : 'none',\n                transition: 'all 0.2s ease'\n            };\n        },\n        getLockBtnStyle(isLock) {\n            const active = this.isLocked === isLock;\n            return {\n                padding: '8px 10px',\n                background: active ? (isLock ? '#ef4444' : '#10b981') : '#0f172a',\n                color: active ? '#ffffff' : '#94a3b8',\n                border: '1px solid ' + (active ? (isLock ? '#ef4444' : '#10b981') : '#334155'),\n                borderRadius: '5px',\n                fontWeight: 'bold',\n                cursor: 'pointer',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'center',\n                gap: '6px',\n                fontSize: '12px',\n                boxShadow: active ? ('0 0 8px ' + (isLock ? 'rgba(239, 68, 68, 0.4)' : 'rgba(16, 185, 129, 0.4)')) : 'none',\n                transition: 'all 0.2s ease'\n            };\n        },\n        setLineNotify(enabled) {\n            this.isLineNotifyEnabled = enabled;\n            this.send({ payload: { command: \"set_line_notify\", enabled: enabled, target: \"all\" } });\n        },\n        getLineNotifyBtnStyle(enabled) {\n            const active = this.isLineNotifyEnabled === enabled;\n            return {\n                padding: '8px 10px',\n                background: active ? (enabled ? '#10b981' : '#f59e0b') : '#0f172a',\n                color: active ? '#ffffff' : '#94a3b8',\n                border: '1px solid ' + (active ? (enabled ? '#10b981' : '#f59e0b') : '#334155'),\n                borderRadius: '5px',\n                fontWeight: 'bold',\n                cursor: 'pointer',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'center',\n                gap: '6px',\n                fontSize: '12px',\n                boxShadow: active ? ('0 0 8px ' + (enabled ? 'rgba(16, 185, 129, 0.4)' : 'rgba(245, 158, 11, 0.4)')) : 'none',\n                transition: 'all 0.2s ease'\n            };\n        }\n    },\n    watch: {\n        msg: function(newMsg) {\n            if (!newMsg || !newMsg.payload) return;\n            const p = newMsg.payload;\n            if (p.command === \"sys_on\") {\n                this.isSysOn = true;\n                this.isEmergency = false;\n            }\n            if (p.command === \"sys_off\") {\n                this.isSysOn = false;\n                this.isAutoMode = false;\n            }\n            if (p.command === \"emergency_shutdown\") {\n                this.isEmergency = true;\n                this.isSysOn = false;\n                this.isAutoMode = false;\n            }\n            if (p.command === \"emergency_clear\" || p.command === \"reset_emergency\") {\n                this.isEmergency = false;\n                this.isSysOn = false;\n                this.isAutoMode = false;\n            }\n            if (p.emergency !== undefined) {\n                this.isEmergency = !!p.emergency;\n                if (this.isEmergency) {\n                    this.isSysOn = false;\n                    this.isAutoMode = false;\n                }\n            }\n            if (p.command === \"auto_on\") this.isAutoMode = true;\n            if (p.command === \"auto_off\") this.isAutoMode = false;\n            if (p.command === \"lock_warehouse\") this.isLocked = true;\n            if (p.command === \"unlock_warehouse\") this.isLocked = false;\n            if (p.warehouse_locked !== undefined) this.isLocked = !!p.warehouse_locked;\n            if (p.auto_mode !== undefined) this.isAutoMode = !!p.auto_mode;\n            if (p.sys_online !== undefined) {\n                this.isSysOn = !!p.sys_online;\n                if (!this.isSysOn) this.isAutoMode = false;\n            }\n            if (p.sys_enabled !== undefined) {\n                this.isSysOn = !!p.sys_enabled;\n                if (!this.isSysOn) this.isAutoMode = false;\n            }\n            if (p.command === \"set_line_notify\" && p.enabled !== undefined) {\n                this.isLineNotifyEnabled = !!p.enabled;\n            }\n            if (p.line_notify_enabled !== undefined) {\n                this.isLineNotifyEnabled = !!p.line_notify_enabled;\n            }\n        }\n    }\n}\n</script>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 380,
+        "y": 140,
+        "wires": [
+            [
+                "smp_mqtt_out_commands"
+            ]
+        ]
+    },
+    {
+        "id": "smp_ui_climate_scada_dials",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "0a5ae164f7d84135",
+        "name": "Climate SCADA Radial Dials Console",
+        "order": 1,
+        "width": 12,
+        "height": 7,
+        "format": "<template>\n    <div style=\"background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #334155; font-family: sans-serif;\">\n        <!-- Header -->\n        <div style=\"display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 8px; margin-bottom: 12px;\">\n            <div style=\"display: flex; align-items: center; gap: 8px;\">\n                <span style=\"font-size: 16px;\">🌐</span>\n                <span style=\"font-weight: bold; color: #38bdf8; font-size: 13px; text-transform: uppercase;\">\n                    Real-Time Climate, Soil, LDR Light & PIR Motion SCADA Gauges\n                </span>\n            </div>\n            <div :style=\"statusBadgeStyle\">\n                {{ isNode2Online ? '● NODE 2 ONLINE' : '⚪ รอสัญญาณเซนเซอร์ (Node 2 ออฟไลน์)' }}\n            </div>\n        </div>\n\n        <!-- 4 Circular Radial Gauges in 4 columns -->\n        <div style=\"display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px;\">\n            <!-- Dial 1: Temperature -->\n            <div style=\"background: #1e293b; padding: 12px; border-radius: 8px; border: 1px solid #334155; display: flex; flex-direction: column; align-items: center; text-align: center;\">\n                <div style=\"font-size: 11px; font-weight: bold; color: #94a3b8; text-transform: uppercase; margin-bottom: 6px;\">\n                    🌡️ Warehouse Temperature\n                </div>\n                <div style=\"position: relative; width: 125px; height: 125px;\">\n                    <svg width=\"125\" height=\"125\" viewBox=\"0 0 100 100\">\n                        <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" stroke=\"#334155\" stroke-width=\"8\" stroke-dasharray=\"251.2\" stroke-dashoffset=\"62.8\" stroke-linecap=\"round\" transform=\"rotate(135 50 50)\" />\n                        <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" :stroke=\"tempColor\" stroke-width=\"8\" stroke-dasharray=\"251.2\" :stroke-dashoffset=\"calcDashOffset(tempVal, 60)\" stroke-linecap=\"round\" transform=\"rotate(135 50 50)\" style=\"transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;\" />\n                    </svg>\n                    <div style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;\">\n                        <span style=\"font-size: 22px; font-weight: bold; color: #ffffff;\">\n                            {{ isNode2Online ? Math.round(tempVal) : '--' }}\n                        </span>\n                        <span style=\"font-size: 11px; color: #94a3b8;\">°C</span>\n                    </div>\n                </div>\n                <div style=\"font-size: 11px; margin-top: 6px; font-weight: bold;\" :style=\"{color: tempColor}\">\n                    {{ isNode2Online ? (tempVal > 40 ? '⚠️ เกินเกณฑ์ (พัดลมระบาย)' : 'สภาวะอุณหภูมิปกติ') : 'รอการเชื่อมต่อ...' }}\n                </div>\n                <div style=\"font-size: 10px; color: #64748b;\">เกณฑ์เปิดพัดลม: > 40 °C</div>\n            </div>\n\n            <!-- Dial 2: Humidity -->\n            <div style=\"background: #1e293b; padding: 12px; border-radius: 8px; border: 1px solid #334155; display: flex; flex-direction: column; align-items: center; text-align: center;\">\n                <div style=\"font-size: 11px; font-weight: bold; color: #94a3b8; text-transform: uppercase; margin-bottom: 6px;\">\n                    💧 Relative Humidity\n                </div>\n                <div style=\"position: relative; width: 125px; height: 125px;\">\n                    <svg width=\"125\" height=\"125\" viewBox=\"0 0 100 100\">\n                        <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" stroke=\"#334155\" stroke-width=\"8\" stroke-dasharray=\"251.2\" stroke-dashoffset=\"62.8\" stroke-linecap=\"round\" transform=\"rotate(135 50 50)\" />\n                        <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" :stroke=\"humidColor\" stroke-width=\"8\" stroke-dasharray=\"251.2\" :stroke-dashoffset=\"calcDashOffset(humidVal, 100)\" stroke-linecap=\"round\" transform=\"rotate(135 50 50)\" style=\"transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;\" />\n                    </svg>\n                    <div style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;\">\n                        <span style=\"font-size: 22px; font-weight: bold; color: #ffffff;\">\n                            {{ isNode2Online ? Math.round(humidVal) : '--' }}\n                        </span>\n                        <span style=\"font-size: 11px; color: #94a3b8;\">% RH</span>\n                    </div>\n                </div>\n                <div style=\"font-size: 11px; margin-top: 6px; font-weight: bold;\" :style=\"{color: humidColor}\">\n                    {{ isNode2Online ? (humidVal > 75 ? '⚠️ เสี่ยงเกิดเชื้อรา' : 'ความชื้นเหมาะสม') : 'รอการเชื่อมต่อ...' }}\n                </div>\n                <div style=\"font-size: 10px; color: #64748b;\">เกณฑ์เฝ้าระวัง: < 75 %</div>\n            </div>\n\n            <!-- Dial 3: Soil Moisture ADC -->\n            <div style=\"background: #1e293b; padding: 12px; border-radius: 8px; border: 1px solid #334155; display: flex; flex-direction: column; align-items: center; text-align: center;\">\n                <div style=\"font-size: 11px; font-weight: bold; color: #94a3b8; text-transform: uppercase; margin-bottom: 6px;\">\n                    🌱 Soil Moisture ADC\n                </div>\n                <div style=\"position: relative; width: 125px; height: 125px;\">\n                    <svg width=\"125\" height=\"125\" viewBox=\"0 0 100 100\">\n                        <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" stroke=\"#334155\" stroke-width=\"8\" stroke-dasharray=\"251.2\" stroke-dashoffset=\"62.8\" stroke-linecap=\"round\" transform=\"rotate(135 50 50)\" />\n                        <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" :stroke=\"soilColor\" stroke-width=\"8\" stroke-dasharray=\"251.2\" :stroke-dashoffset=\"calcDashOffset(soilPercent, 100)\" stroke-linecap=\"round\" transform=\"rotate(135 50 50)\" style=\"transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;\" />\n                    </svg>\n                    <div style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;\">\n                        <span style=\"font-size: 22px; font-weight: bold; color: #ffffff;\">\n                            {{ isNode2Online ? soilVal : '----' }}\n                        </span>\n                        <span style=\"font-size: 10px; color: #94a3b8;\">ADC ({{ isNode2Online ? soilPercent : 0 }}%)</span>\n                    </div>\n                </div>\n                <div style=\"font-size: 11px; margin-top: 6px; font-weight: bold;\" :style=\"{color: soilColor}\">\n                    {{ isNode2Online ? (soilVal > 3000 ? '⚠️ ดินแห้ง (ปั๊มน้ำพร้อมรด)' : 'ความชื้นดินเพียงพอ') : 'รอการเชื่อมต่อ...' }}\n                </div>\n                <div style=\"font-size: 10px; color: #64748b;\">เกณฑ์รดน้ำ: > 3000 ADC</div>\n            </div>\n\n            <!-- Dial 4: LDR Ambient Light Sensor (0-4095 ADC) -->\n            <div style=\"background: #1e293b; padding: 12px; border-radius: 8px; border: 1px solid #334155; display: flex; flex-direction: column; align-items: center; text-align: center;\">\n                <div style=\"font-size: 11px; font-weight: bold; color: #94a3b8; text-transform: uppercase; margin-bottom: 6px;\">\n                    ☀️ LDR Ambient Light\n                </div>\n                <div style=\"position: relative; width: 125px; height: 125px;\">\n                    <svg width=\"125\" height=\"125\" viewBox=\"0 0 100 100\">\n                        <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" stroke=\"#334155\" stroke-width=\"8\" stroke-dasharray=\"251.2\" stroke-dashoffset=\"62.8\" stroke-linecap=\"round\" transform=\"rotate(135 50 50)\" />\n                        <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" :stroke=\"ldrColor\" stroke-width=\"8\" stroke-dasharray=\"251.2\" :stroke-dashoffset=\"calcDashOffset(ldrBrightPercent, 100)\" stroke-linecap=\"round\" transform=\"rotate(135 50 50)\" style=\"transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;\" />\n                    </svg>\n                    <div style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;\">\n                        <span style=\"font-size: 22px; font-weight: bold; color: #ffffff;\">\n                            {{ isNode2Online ? ldrVal : '----' }}\n                        </span>\n                        <span style=\"font-size: 10px; color: #94a3b8;\">ADC (สว่าง {{ isNode2Online ? ldrBrightPercent : 0 }}%)</span>\n                    </div>\n                </div>\n                <div style=\"font-size: 11px; margin-top: 6px; font-weight: bold;\" :style=\"{color: ldrColor}\">\n                    {{ isNode2Online ? (ldrVal > 2500 ? '🌙 มืด (DARK - เปิดไฟคลัง 1 นาที)' : '☀️ สว่างเพียงพอ (BRIGHT)') : 'รอการเชื่อมต่อ...' }}\n                </div>\n                <div style=\"font-size: 10px; color: #64748b;\">เกณฑ์ความมืด: > 2500 ADC</div>\n            </div>\n        </div>\n\n        <!-- PIR Motion & Smart Green-Energy Lighting Status Bar -->\n        <div style=\"margin-top: 10px; background: #1e293b; padding: 8px 12px; border-radius: 6px; border: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;\">\n            <div style=\"display: flex; align-items: center; gap: 8px;\">\n                <span style=\"font-size: 16px;\">{{ pirDetected ? '🚶‍♂️' : '🛡️' }}</span>\n                <span style=\"font-size: 12px; color: #cbd5e1; font-weight: bold;\">เซนเซอร์ตรวจจับความเคลื่อนไหว (PIR Motion):</span>\n                <span :style=\"pirBadgeStyle\">{{ !isNode2Online ? 'OFFLINE' : (pirDetected ? '● MOTION DETECTED (พบความเคลื่อนไหว)' : '○ CLEAR (ปกติ)') }}</span>\n            </div>\n            <div style=\"font-size: 11px; color: #94a3b8;\">\n                💡 <b>Green Energy Smart Light:</b> มืด (>2500 ADC) หรือพบ PIR ตอนมืด → เปิดไฟคลังอัตโนมัติ 1 นาที (ปิดเองเมื่อสว่างหรือไร้การเคลื่อนไหวครบ 1 นาที)\n            </div>\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            isNode2Online: false,\n            tempVal: 0.0,\n            humidVal: 0.0,\n            soilVal: 0,\n            ldrVal: 0,\n            pirDetected: false,\n            watchdog: null\n        }\n    },\n    computed: {\n        soilPercent() {\n            if (!this.isNode2Online || this.soilVal === 0) return 0;\n            const pct = Math.round(100 - (this.soilVal / 4095 * 100));\n            return pct < 0 ? 0 : (pct > 100 ? 100 : pct);\n        },\n        ldrBrightPercent() {\n            if (!this.isNode2Online) return 0;\n            const pct = Math.round(100 - (this.ldrVal / 4095 * 100));\n            return pct < 0 ? 0 : (pct > 100 ? 100 : pct);\n        },\n        tempColor() {\n            if (!this.isNode2Online) return '#64748b';\n            if (this.tempVal > 40) return '#ef4444';\n            if (this.tempVal > 32) return '#f59e0b';\n            return '#0284c7';\n        },\n        humidColor() {\n            if (!this.isNode2Online) return '#64748b';\n            if (this.humidVal > 75) return '#f59e0b';\n            return '#06b6d4';\n        },\n        soilColor() {\n            if (!this.isNode2Online) return '#64748b';\n            if (this.soilVal > 3000) return '#f59e0b';\n            return '#10b981';\n        },\n        ldrColor() {\n            if (!this.isNode2Online) return '#64748b';\n            if (this.ldrVal > 2500) return '#a855f7';\n            return '#eab308';\n        },\n        pirBadgeStyle() {\n            if (!this.isNode2Online) {\n                return { padding: '2px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold', background: '#334155', color: '#94a3b8' };\n            }\n            return {\n                padding: '2px 8px',\n                borderRadius: '4px',\n                fontSize: '11px',\n                fontWeight: 'bold',\n                background: this.pirDetected ? 'rgba(245, 158, 11, 0.2)' : 'rgba(16, 185, 129, 0.2)',\n                color: this.pirDetected ? '#f59e0b' : '#10b981',\n                border: '1px solid ' + (this.pirDetected ? '#f59e0b' : '#10b981')\n            };\n        },\n        statusBadgeStyle() {\n            return {\n                padding: '2px 8px',\n                borderRadius: '4px',\n                fontSize: '11px',\n                fontWeight: 'bold',\n                background: this.isNode2Online ? 'rgba(16, 185, 129, 0.2)' : 'rgba(100, 116, 139, 0.2)',\n                color: this.isNode2Online ? '#10b981' : '#94a3b8',\n                border: '1px solid ' + (this.isNode2Online ? '#10b981' : '#475569')\n            };\n        }\n    },\n    methods: {\n        calcDashOffset(val, maxVal) {\n            if (!this.isNode2Online || val <= 0) return 251.2;\n            const ratio = Math.min(Math.max(val / maxVal, 0), 1);\n            return 251.2 * (1 - ratio);\n        }\n    },\n    watch: {\n        msg: function(newMsg) {\n            if (!newMsg || !newMsg.payload) return;\n            const p = newMsg.payload;\n            if (p.node === 'Node2_Environment' || p.temperature !== undefined || p.ldr !== undefined || p.light_raw !== undefined) {\n                this.isNode2Online = true;\n                if (p.temperature !== undefined) this.tempVal = Number(p.temperature);\n                if (p.humidity !== undefined) this.humidVal = Number(p.humidity);\n                if (p.soil_raw !== undefined) this.soilVal = Number(p.soil_raw);\n                if (p.ldr !== undefined) this.ldrVal = Number(p.ldr);\n                else if (p.light_raw !== undefined) this.ldrVal = Number(p.light_raw);\n                if (p.pir !== undefined) this.pirDetected = !!p.pir;\n\n                clearTimeout(this.watchdog);\n                this.watchdog = setTimeout(() => {\n                    this.isNode2Online = false;\n                }, 15000);\n            }\n        }\n    }\n}\n</script>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 620,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "smp_ui_environment_actuators",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "group_p2_actuators",
+        "name": "HVAC & Irrigation Actuators Console",
+        "order": 1,
+        "width": 6,
+        "height": 6,
+        "format": "<template>\n    <div style=\"background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #334155; font-family: sans-serif; display: flex; flex-direction: column; gap: 12px;\">\n        <div style=\"font-size: 13px; font-weight: bold; color: #38bdf8; text-transform: uppercase; border-bottom: 1px solid #1e293b; padding-bottom: 6px;\">\n            🎮 ระบบปุ่มกดสั่งงานแมนนวล (HVAC & Actuators Console)\n        </div>\n\n        <!-- Selective Auto Interlocks for HVAC & Irrigation -->\n        <div style=\"background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155;\">\n            <div style=\"font-size: 11px; color: #94a3b8; font-weight: bold; text-transform: uppercase; margin-bottom: 6px;\">\n                🤖 ระบบควบคุมอัตโนมัติเฉพาะส่วน (Selective Auto Interlocks)\n            </div>\n            <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 8px;\">\n                <button @click=\"toggleAutoSub('auto_fan_temp')\" :style=\"getAutoToggleStyle(autoFanTemp)\">\n                    <span>🌀 ออโต้พัดลม:</span>\n                    <span :style=\"getMiniBadge(autoFanTemp)\">{{ autoFanTemp ? '● ACTIVE' : '○ MUTED' }}</span>\n                </button>\n                <button @click=\"toggleAutoSub('auto_pump_soil')\" :style=\"getAutoToggleStyle(autoPumpSoil)\">\n                    <span>💧 ออโต้ปั๊มน้ำ:</span>\n                    <span :style=\"getMiniBadge(autoPumpSoil)\">{{ autoPumpSoil ? '● ACTIVE' : '○ MUTED' }}</span>\n                </button>\n            </div>\n        </div>\n\n        <!-- Ventilation Fan Push Button (NO toggle switch!) -->\n        <div>\n            <button @click=\"toggleFan\" :style=\"getFanBtnStyle()\">\n                <div style=\"display: flex; align-items: center; gap: 10px;\">\n                    <span :style=\"{fontSize: '20px', display: 'inline-block', animation: isFanOn ? 'spin 1.5s linear infinite' : 'none'}\">💨</span>\n                    <div style=\"text-align: left;\">\n                        <div style=\"font-weight: bold; font-size: 13px;\">\n                            {{ isFanOn ? 'พัดลมกำลังทำงาน (กดเพื่อปิด)' : 'เปิดพัดลมระบายอากาศ (FAN ON)' }}\n                        </div>\n                        <div style=\"font-size: 11px; opacity: 0.8;\">รีเลย์พัดลมระบายความร้อน DC 12V</div>\n                    </div>\n                </div>\n                <span :style=\"getBadgeStyle(isFanOn, '#10b981')\">\n                    {{ !isSysOn ? 'SYSTEM OFF' : (isFanOn ? 'ACTIVE ON' : 'STANDBY OFF') }}\n                </span>\n            </button>\n        </div>\n\n        <!-- Submersible Pump Push Button (NO toggle switch!) -->\n        <div>\n            <button @click=\"togglePump\" :style=\"getPumpBtnStyle()\">\n                <div style=\"display: flex; align-items: center; gap: 10px;\">\n                    <span style=\"font-size: 20px;\">💧</span>\n                    <div style=\"text-align: left;\">\n                        <div style=\"font-weight: bold; font-size: 13px;\">\n                            {{ isPumpOn ? 'ปั๊มน้ำกำลังทำงาน (กดเพื่อปิด)' : 'เปิดปั๊มน้ำรดความชื้น (PUMP ON)' }}\n                        </div>\n                        <div style=\"font-size: 11px; opacity: 0.8;\">มินิปั๊มน้ำแรงดันจุ่ม DC Submersible</div>\n                    </div>\n                </div>\n                <span :style=\"getBadgeStyle(isPumpOn, '#06b6d4')\">\n                    {{ !isSysOn ? 'SYSTEM OFF' : (isPumpOn ? 'ACTIVE ON' : 'STANDBY OFF') }}\n                </span>\n            </button>\n        </div>\n\n        <!-- Single LED Button (แถบเดียว!) -->\n        <div>\n            <button @click=\"toggleLed\" :style=\"getLedBtnStyle()\">\n                <div style=\"display: flex; align-items: center; gap: 10px;\">\n                    <span style=\"font-size: 20px;\">{{ isLedOn ? '🟡' : '💡' }}</span>\n                    <div style=\"text-align: left;\">\n                        <div style=\"font-weight: bold; font-size: 13px;\">\n                            {{ isLedOn ? 'ไฟคลังเปิดอยู่ (กดเพื่อปิดไฟคลัง)' : 'เปิดไฟคลัง Node 2 (Warehouse LED)' }}\n                        </div>\n                        <div style=\"font-size: 11px; opacity: 0.8;\">ระบบไฟส่องสว่างโถงคลังสินค้าหลัก</div>\n                    </div>\n                </div>\n                <span :style=\"getBadgeStyle(isLedOn, '#f59e0b')\">\n                    {{ !isSysOn ? 'SYSTEM OFF' : (isLedOn ? 'ACTIVE ON' : 'STANDBY OFF') }}\n                </span>\n            </button>\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            isSysOn: false,\n            isFanOn: false,\n            isPumpOn: false,\n            isLedOn: false,\n            autoFanTemp: true,\n            autoPumpSoil: true\n        }\n    },\n    methods: {\n        toggleAutoSub(key) {\n            if (key === 'auto_fan_temp') this.autoFanTemp = !this.autoFanTemp;\n            if (key === 'auto_pump_soil') this.autoPumpSoil = !this.autoPumpSoil;\n            const payload = {\n                command: \"set_auto_subsystems\",\n                target: \"all\",\n                auto_fan_temp: this.autoFanTemp,\n                auto_pump_soil: this.autoPumpSoil\n            };\n            this.send({ payload: payload });\n        },\n        toggleFan() {\n            if (!this.isSysOn) {\n                this.isSysOn = true;\n                this.send({ payload: { command: \"sys_on\", target: \"all\" } });\n            }\n            this.isFanOn = !this.isFanOn;\n            const cmd = this.isFanOn ? \"fan_on\" : \"fan_off\";\n            this.send({ payload: { command: cmd, target: \"Node2\" } });\n        },\n        togglePump() {\n            if (!this.isSysOn) {\n                this.isSysOn = true;\n                this.send({ payload: { command: \"sys_on\", target: \"all\" } });\n            }\n            this.isPumpOn = !this.isPumpOn;\n            const cmd = this.isPumpOn ? \"pump_on\" : \"pump_off\";\n            this.send({ payload: { command: cmd, target: \"Node2\" } });\n        },\n        toggleLed() {\n            if (!this.isSysOn) {\n                this.isSysOn = true;\n                this.send({ payload: { command: \"sys_on\", target: \"all\" } });\n            }\n            this.isLedOn = !this.isLedOn;\n            const cmd = this.isLedOn ? \"led_on\" : \"led_off\";\n            this.send({ payload: { command: cmd, target: \"Node2\" } });\n        },\n        getAutoToggleStyle(active) {\n            return {\n                padding: '7px 10px',\n                background: active ? '#064e3b' : '#0f172a',\n                color: active ? '#ffffff' : '#94a3b8',\n                border: '1px solid ' + (active ? '#10b981' : '#475569'),\n                borderRadius: '5px',\n                cursor: 'pointer',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'space-between',\n                transition: 'all 0.2s ease',\n                fontSize: '11px',\n                fontWeight: 'bold'\n            };\n        },\n        getMiniBadge(active) {\n            return {\n                padding: '2px 5px',\n                borderRadius: '3px',\n                fontSize: '9px',\n                fontWeight: 'bold',\n                background: active ? '#10b981' : '#334155',\n                color: active ? '#000000' : '#94a3b8'\n            };\n        },\n        getFanBtnStyle() {\n            return {\n                width: '100%',\n                padding: '10px 14px',\n                background: this.isFanOn ? '#065f46' : '#1e293b',\n                color: this.isFanOn ? '#ffffff' : '#38bdf8',\n                border: '2px solid ' + (this.isFanOn ? '#10b981' : '#0284c7'),\n                borderRadius: '6px',\n                cursor: 'pointer',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'space-between',\n                boxShadow: this.isFanOn ? '0 0 15px rgba(16, 185, 129, 0.4)' : 'none',\n                transition: 'all 0.2s ease'\n            };\n        },\n        getPumpBtnStyle() {\n            return {\n                width: '100%',\n                padding: '10px 14px',\n                background: this.isPumpOn ? '#155e75' : '#1e293b',\n                color: this.isPumpOn ? '#ffffff' : '#06b6d4',\n                border: '2px solid ' + (this.isPumpOn ? '#06b6d4' : '#0284c7'),\n                borderRadius: '6px',\n                cursor: 'pointer',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'space-between',\n                boxShadow: this.isPumpOn ? '0 0 15px rgba(6, 182, 212, 0.4)' : 'none',\n                transition: 'all 0.2s ease'\n            };\n        },\n        getLedBtnStyle() {\n            return {\n                width: '100%',\n                padding: '10px 14px',\n                background: this.isLedOn ? 'linear-gradient(135deg, #d97706, #f59e0b)' : '#1e293b',\n                color: this.isLedOn ? '#000000' : '#f59e0b',\n                border: '2px solid ' + (this.isLedOn ? '#fbbf24' : '#eab308'),\n                borderRadius: '6px',\n                cursor: 'pointer',\n                display: 'flex',\n                alignItems: 'center',\n                justifyContent: 'space-between',\n                boxShadow: this.isLedOn ? '0 0 15px rgba(245, 158, 11, 0.5)' : 'none',\n                transition: 'all 0.2s ease'\n            };\n        },\n        getBadgeStyle(active, color) {\n            return {\n                background: active ? '#0f172a' : '#334155',\n                color: active ? color : '#94a3b8',\n                padding: '3px 8px',\n                borderRadius: '4px',\n                fontSize: '11px',\n                fontWeight: 'bold',\n                border: '1px solid ' + (active ? color : 'transparent')\n            };\n        }\n    },\n    watch: {\n        msg: function(newMsg) {\n            if (!newMsg || !newMsg.payload) return;\n            const p = newMsg.payload;\n            if (p.command === \"sys_on\") this.isSysOn = true;\n            if (p.command === \"sys_off\" || p.command === \"emergency_shutdown\" || p.command === \"emergency_clear\" || p.command === \"reset_emergency\") {\n                this.isSysOn = false;\n                this.isFanOn = false;\n                this.isPumpOn = false;\n                this.isLedOn = false;\n            }\n            if (p.sys_enabled !== undefined) {\n                this.isSysOn = !!p.sys_enabled;\n                if (!this.isSysOn) {\n                    this.isFanOn = false;\n                    this.isPumpOn = false;\n                    this.isLedOn = false;\n                }\n            }\n            if (p.sys_online !== undefined) {\n                this.isSysOn = !!p.sys_online;\n                if (!this.isSysOn) {\n                    this.isFanOn = false;\n                    this.isPumpOn = false;\n                    this.isLedOn = false;\n                }\n            }\n            if (p.command === \"fan_on\") this.isFanOn = true;\n            if (p.command === \"fan_off\") this.isFanOn = false;\n            if (p.command === \"pump_on\") this.isPumpOn = true;\n            if (p.command === \"pump_off\") this.isPumpOn = false;\n            if (p.command === \"led_on\") this.isLedOn = true;\n            if (p.command === \"led_off\") this.isLedOn = false;\n            if (p.fan_status !== undefined) this.isFanOn = !!p.fan_status;\n            if (p.pump_status !== undefined) this.isPumpOn = !!p.pump_status;\n            if (p.led_status !== undefined) this.isLedOn = !!p.led_status;\n            if (p.auto_fan_temp !== undefined) this.autoFanTemp = !!p.auto_fan_temp;\n            if (p.auto_pump_soil !== undefined) this.autoPumpSoil = !!p.auto_pump_soil;\n        }\n    }\n}\n</script>\n<style>\n@keyframes spin { 100% { transform: rotate(360deg); } }\n</style>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 380,
+        "y": 300,
+        "wires": [
+            [
+                "smp_mqtt_out_commands"
+            ]
+        ]
+    },
+    {
+        "id": "group_p1_selective_auto",
+        "type": "ui-group",
+        "name": "Selective Subsystem Auto Disabling (ระบบเลือกล็อคการทำงานอัตโนมัติ 6 ระบบ)",
+        "page": "291d32a463104051",
+        "order": 3,
+        "width": 12,
+        "height": 4,
+        "disp": true,
+        "showTitle": true,
+        "className": ""
+    },
+    {
+        "id": "smp_ui_selective_auto",
+        "type": "ui-template",
+        "z": "ffa5e9eb400a62de",
+        "group": "group_p1_selective_auto",
+        "name": "Selective Auto Interlocks Console",
+        "order": 1,
+        "width": 12,
+        "height": 4,
+        "format": "<template>\n    <div style=\"background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #334155; font-family: sans-serif; display: flex; flex-direction: column; gap: 10px;\">\n        <div style=\"display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 6px;\">\n            <div style=\"display: flex; align-items: center; gap: 8px;\">\n                <span style=\"font-size: 16px;\">⚙️</span>\n                <span style=\"font-weight: bold; color: #38bdf8; font-size: 13px; text-transform: uppercase;\">\n                    ระบบเลือกล็อคการทำงานอัตโนมัติ 6 ระบบ (Selective Auto Interlocks)\n                </span>\n            </div>\n            <div style=\"font-size: 11px; color: #94a3b8;\">\n                (ควบคุมอิสระข้าม Node 1, Node 2, LINE Bot)\n            </div>\n        </div>\n\n        <!-- 6 Subsystems in 3 columns x 2 rows -->\n        <div style=\"display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;\">\n            <!-- 1. Fan & Temp -->\n            <button @click=\"toggleSubsys('auto_fan_temp')\" :style=\"getSubsysBtnStyle('auto_fan_temp')\">\n                <div style=\"display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;\">\n                    <span style=\"font-size: 18px;\">🌀</span>\n                    <span :style=\"getBadgeStyle('auto_fan_temp')\">{{ flags.auto_fan_temp ? '● ACTIVE' : '○ MUTED' }}</span>\n                </div>\n                <div style=\"font-size: 12px; font-weight: bold; text-align: left;\">1. พัดลม & อุณหภูมิ</div>\n                <div style=\"font-size: 10px; color: #94a3b8; text-align: left;\">Auto Fan on Temp > 40°C</div>\n            </button>\n\n            <!-- 2. Pump & Soil -->\n            <button @click=\"toggleSubsys('auto_pump_soil')\" :style=\"getSubsysBtnStyle('auto_pump_soil')\">\n                <div style=\"display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;\">\n                    <span style=\"font-size: 18px;\">💧</span>\n                    <span :style=\"getBadgeStyle('auto_pump_soil')\">{{ flags.auto_pump_soil ? '● ACTIVE' : '○ MUTED' }}</span>\n                </div>\n                <div style=\"font-size: 12px; font-weight: bold; text-align: left;\">2. ปั๊มน้ำ & ความชื้นดิน</div>\n                <div style=\"font-size: 10px; color: #94a3b8; text-align: left;\">Auto Pump on Dry Soil</div>\n            </button>\n\n            <!-- 3. Radar Servo -->\n            <button @click=\"toggleSubsys('auto_radar_servo')\" :style=\"getSubsysBtnStyle('auto_radar_servo')\">\n                <div style=\"display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;\">\n                    <span style=\"font-size: 18px;\">📡</span>\n                    <span :style=\"getBadgeStyle('auto_radar_servo')\">{{ flags.auto_radar_servo ? '● ACTIVE' : '○ MUTED' }}</span>\n                </div>\n                <div style=\"font-size: 12px; font-weight: bold; text-align: left;\">3. เรดาร์เซอร์โว 180°</div>\n                <div style=\"font-size: 10px; color: #94a3b8; text-align: left;\">Auto Sweep 0-180° (Node 1)</div>\n            </button>\n\n            <!-- 4. Flame Sentinel -->\n            <button @click=\"toggleSubsys('auto_flame_sentinel')\" :style=\"getSubsysBtnStyle('auto_flame_sentinel')\">\n                <div style=\"display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;\">\n                    <span style=\"font-size: 18px;\">🔥</span>\n                    <span :style=\"getBadgeStyle('auto_flame_sentinel')\">{{ flags.auto_flame_sentinel ? '● ACTIVE' : '○ MUTED' }}</span>\n                </div>\n                <div style=\"font-size: 12px; font-weight: bold; text-align: left;\">4. ระบบตรวจจับเปลวไฟ</div>\n                <div style=\"font-size: 10px; color: #94a3b8; text-align: left;\">Auto Emergency Shutdown</div>\n            </button>\n\n            <!-- 5. MQ Gas Sentinel -->\n            <button @click=\"toggleSubsys('auto_mq_gas_sentinel')\" :style=\"getSubsysBtnStyle('auto_mq_gas_sentinel')\">\n                <div style=\"display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;\">\n                    <span style=\"font-size: 18px;\">💨</span>\n                    <span :style=\"getBadgeStyle('auto_mq_gas_sentinel')\">{{ flags.auto_mq_gas_sentinel ? '● ACTIVE' : '○ MUTED' }}</span>\n                </div>\n                <div style=\"font-size: 12px; font-weight: bold; text-align: left;\">5. ตรวจจับแก๊สรั่ว MQ-2</div>\n                <div style=\"font-size: 10px; color: #94a3b8; text-align: left;\">Auto Gas Exhaust & Stop</div>\n            </button>\n\n            <!-- 6. PIR Lighting -->\n            <button @click=\"toggleSubsys('auto_pir_lighting')\" :style=\"getSubsysBtnStyle('auto_pir_lighting')\">\n                <div style=\"display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;\">\n                    <span style=\"font-size: 18px;\">💡</span>\n                    <span :style=\"getBadgeStyle('auto_pir_lighting')\">{{ flags.auto_pir_lighting ? '● ACTIVE' : '○ MUTED' }}</span>\n                </div>\n                <div style=\"font-size: 12px; font-weight: bold; text-align: left;\">6. ไฟคลังอัตโนมัติ PIR</div>\n                <div style=\"font-size: 10px; color: #94a3b8; text-align: left;\">Green Energy Night Light</div>\n            </button>\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            flags: {\n                auto_fan_temp: true,\n                auto_pump_soil: true,\n                auto_radar_servo: true,\n                auto_flame_sentinel: true,\n                auto_mq_gas_sentinel: true,\n                auto_pir_lighting: true\n            }\n        }\n    },\n    methods: {\n        toggleSubsys(key) {\n            this.flags[key] = !this.flags[key];\n            const payload = {\n                command: \"set_auto_subsystems\",\n                target: \"all\",\n                ...this.flags\n            };\n            this.send({ payload: payload });\n        },\n        getSubsysBtnStyle(key) {\n            const active = this.flags[key];\n            return {\n                padding: '10px',\n                background: active ? '#064e3b' : '#1e293b',\n                color: active ? '#ffffff' : '#94a3b8',\n                border: '1px solid ' + (active ? '#10b981' : '#475569'),\n                borderRadius: '6px',\n                cursor: 'pointer',\n                display: 'flex',\n                flexDirection: 'column',\n                gap: '4px',\n                boxShadow: active ? '0 0 10px rgba(16, 185, 129, 0.3)' : 'none',\n                transition: 'all 0.2s ease'\n            };\n        },\n        getBadgeStyle(key) {\n            const active = this.flags[key];\n            return {\n                padding: '2px 6px',\n                borderRadius: '4px',\n                fontSize: '10px',\n                fontWeight: 'bold',\n                background: active ? '#10b981' : '#334155',\n                color: active ? '#000000' : '#94a3b8'\n            };\n        }\n    },\n    watch: {\n        msg: function(newMsg) {\n            if (!newMsg || !newMsg.payload) return;\n            const p = newMsg.payload;\n            // Filter telemetry authority: Node 2 owns climate (fan, pump, pir light)\n            // Node 1 owns safety (radar servo, flame, mq2 gas)\n            if (p.node === 'Node2_Environment') {\n                if (p.auto_fan_temp !== undefined) this.flags.auto_fan_temp = !!p.auto_fan_temp;\n                if (p.auto_pump_soil !== undefined) this.flags.auto_pump_soil = !!p.auto_pump_soil;\n                if (p.auto_pir_lighting !== undefined) this.flags.auto_pir_lighting = !!p.auto_pir_lighting;\n                return;\n            }\n            if (p.node === 'Node1_Safety') {\n                if (p.auto_radar_servo !== undefined) this.flags.auto_radar_servo = !!p.auto_radar_servo;\n                if (p.auto_flame_sentinel !== undefined) this.flags.auto_flame_sentinel = !!p.auto_flame_sentinel;\n                if (p.auto_mq_gas_sentinel !== undefined) this.flags.auto_mq_gas_sentinel = !!p.auto_mq_gas_sentinel;\n                return;\n            }\n            // For direct user commands (SMP_bot_commands), update all flags\n            for (const k in this.flags) {\n                if (p[k] !== undefined) {\n                    this.flags[k] = !!p[k];\n                }\n            }\n        }\n    }\n}\n</script>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 380,
+        "y": 180,
+        "wires": [
+            [
+                "smp_mqtt_out_commands"
+            ]
+        ]
+    }
+]

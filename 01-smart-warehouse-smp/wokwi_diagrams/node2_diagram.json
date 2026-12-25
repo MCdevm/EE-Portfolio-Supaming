@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "author": "Supaming Prombut (670910628)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 60,
+      "left": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb1",
+      "top": 60,
+      "left": 280,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -140,
+      "left": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_soil",
+      "top": -140,
+      "left": 200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_rain",
+      "top": -140,
+      "left": 360,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -140,
+      "left": 520,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir",
+      "top": -140,
+      "left": 700,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_pump",
+      "top": 320,
+      "left": 80,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_fan",
+      "top": 320,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": 320,
+      "left": 540,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led",
+      "top": 320,
+      "left": 640,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:3V3",
+      "bb1:tp.1",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "bb1:tn.1",
+      "black",
+      []
+    ],
+    [
+      "esp:VIN",
+      "bb1:bp.1",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.2",
+      "bb1:bn.1",
+      "black",
+      []
+    ],
+    [
+      "bb1:tn.25",
+      "bb1:bn.25",
+      "black",
+      []
+    ],
+    [
+      "dht:VCC",
+      "bb1:tp.5",
+      "red",
+      []
+    ],
+    [
+      "dht:GND",
+      "bb1:tn.5",
+      "black",
+      []
+    ],
+    [
+      "dht:SDA",
+      "esp:D14",
+      "green",
+      []
+    ],
+    [
+      "pot_soil:VCC",
+      "bb1:tp.10",
+      "red",
+      []
+    ],
+    [
+      "pot_soil:GND",
+      "bb1:tn.10",
+      "black",
+      []
+    ],
+    [
+      "pot_soil:SIG",
+      "esp:D32",
+      "yellow",
+      []
+    ],
+    [
+      "pot_rain:VCC",
+      "bb1:tp.15",
+      "red",
+      []
+    ],
+    [
+      "pot_rain:GND",
+      "bb1:tn.15",
+      "black",
+      []
+    ],
+    [
+      "pot_rain:SIG",
+      "esp:D33",
+      "blue",
+      []
+    ],
+    [
+      "ldr:VCC",
+      "bb1:tp.20",
+      "red",
+      []
+    ],
+    [
+      "ldr:GND",
+      "bb1:tn.20",
+      "black",
+      []
+    ],
+    [
+      "ldr:AO",
+      "esp:D34",
+      "purple",
+      []
+    ],
+    [
+      "pir:VCC",
+      "bb1:bp.10",
+      "red",
+      []
+    ],
+    [
+      "pir:GND",
+      "bb1:bn.10",
+      "black",
+      []
+    ],
+    [
+      "pir:OUT",
+      "esp:D27",
+      "orange",
+      []
+    ],
+    [
+      "relay_pump:VCC",
+      "bb1:bp.15",
+      "red",
+      []
+    ],
+    [
+      "relay_pump:GND",
+      "bb1:bn.15",
+      "black",
+      []
+    ],
+    [
+      "relay_pump:IN",
+      "esp:D25",
+      "cyan",
+      []
+    ],
+    [
+      "relay_fan:VCC",
+      "bb1:bp.20",
+      "red",
+      []
+    ],
+    [
+      "relay_fan:GND",
+      "bb1:bn.20",
+      "black",
+      []
+    ],
+    [
+      "relay_fan:IN",
+      "esp:D26",
+      "magenta",
+      []
+    ],
+    [
+      "esp:D13",
+      "r_led:1",
+      "green",
+      []
+    ],
+    [
+      "r_led:2",
+      "led_green:A",
+      "green",
+      []
+    ],
+    [
+      "led_green:C",
+      "bb1:bn.25",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

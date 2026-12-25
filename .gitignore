@@ -1,0 +1,25 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+apisecret*
+*.key
+*.pem
+*.p12
+id_rsa*
+credentials*.json
+
+# Python / Virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE / OS / Logs / Models
+.vscode/
+.idea/
+*.log
+warehouse_logs/
+*.pt
+Thumbs.db
+.DS_Store

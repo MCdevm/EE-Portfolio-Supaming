@@ -1,0 +1,656 @@
+{
+  "version": 1,
+  "author": "Supaming Prombut (670910628)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 80,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb1",
+      "top": 80,
+      "left": 280,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": -140,
+      "left": 20,
+      "attrs": {
+        "horn": "single"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultra",
+      "top": -140,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "flame",
+      "top": -140,
+      "left": 360,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "mq2",
+      "top": -140,
+      "left": 540,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ili9341",
+      "id": "tft",
+      "top": -140,
+      "left": 720,
+      "attrs": {
+        "type": "ili9341"
+      }
+    },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid",
+      "top": -140,
+      "left": 980,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_emg",
+      "top": 360,
+      "left": 20,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_rst",
+      "top": 360,
+      "left": 100,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_mode",
+      "top": 360,
+      "left": 180,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_pwr",
+      "top": 360,
+      "left": 260,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad",
+      "top": 340,
+      "left": 380,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 360,
+      "left": 660,
+      "attrs": {
+        "mode": "smooth"
+      }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb",
+      "top": 360,
+      "left": 800,
+      "attrs": {
+        "common": "cathode"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_echo1",
+      "top": 110,
+      "left": 320,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_echo2",
+      "top": 160,
+      "left": 320,
+      "attrs": {
+        "value": "2000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_mq1",
+      "top": 110,
+      "left": 440,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_mq2",
+      "top": 160,
+      "left": 440,
+      "attrs": {
+        "value": "2000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_buzzer",
+      "top": 300,
+      "left": 660,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_red",
+      "top": 300,
+      "left": 760,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_green",
+      "top": 300,
+      "left": 830,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_blue",
+      "top": 300,
+      "left": 900,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_tx",
+      "top": 110,
+      "left": 560,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_rx_div1",
+      "top": 110,
+      "left": 680,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_rx_div2",
+      "top": 160,
+      "left": 680,
+      "attrs": {
+        "value": "2000"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:3V3.1",
+      "bb1:tp.1",
+      "red",
+      []
+    ],
+    [
+      "esp:5V",
+      "bb1:bp.1",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "bb1:tn.1",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.2",
+      "bb1:bn.1",
+      "black",
+      []
+    ],
+    [
+      "bb1:tn.25",
+      "bb1:bn.25",
+      "black",
+      []
+    ],
+    [
+      "servo:PWM",
+      "esp:8",
+      "orange",
+      []
+    ],
+    [
+      "servo:V+",
+      "bb1:bp.5",
+      "red",
+      []
+    ],
+    [
+      "servo:GND",
+      "bb1:bn.5",
+      "black",
+      []
+    ],
+    [
+      "ultra:VCC",
+      "bb1:bp.10",
+      "red",
+      []
+    ],
+    [
+      "ultra:GND",
+      "bb1:bn.10",
+      "black",
+      []
+    ],
+    [
+      "ultra:TRIG",
+      "esp:6",
+      "yellow",
+      []
+    ],
+    [
+      "ultra:ECHO",
+      "r_echo1:1",
+      "green",
+      []
+    ],
+    [
+      "r_echo1:2",
+      "esp:7",
+      "green",
+      []
+    ],
+    [
+      "r_echo1:2",
+      "r_echo2:1",
+      "green",
+      []
+    ],
+    [
+      "r_echo2:2",
+      "bb1:tn.10",
+      "black",
+      []
+    ],
+    [
+      "tft:VCC",
+      "bb1:tp.15",
+      "red",
+      []
+    ],
+    [
+      "tft:GND",
+      "bb1:tn.15",
+      "black",
+      []
+    ],
+    [
+      "tft:CS",
+      "esp:17",
+      "gold",
+      []
+    ],
+    [
+      "tft:D/C",
+      "esp:16",
+      "orange",
+      []
+    ],
+    [
+      "tft:RST",
+      "esp:15",
+      "purple",
+      []
+    ],
+    [
+      "tft:MOSI",
+      "esp:11",
+      "blue",
+      []
+    ],
+    [
+      "tft:SCK",
+      "esp:12",
+      "cyan",
+      []
+    ],
+    [
+      "tft:LED",
+      "esp:18",
+      "violet",
+      []
+    ],
+    [
+      "rfid:3.3V",
+      "bb1:tp.30",
+      "red",
+      []
+    ],
+    [
+      "rfid:GND",
+      "bb1:tn.30",
+      "black",
+      []
+    ],
+    [
+      "rfid:RST",
+      "esp:9",
+      "gray",
+      []
+    ],
+    [
+      "rfid:SDA",
+      "esp:10",
+      "brown",
+      []
+    ],
+    [
+      "rfid:MOSI",
+      "esp:11",
+      "blue",
+      []
+    ],
+    [
+      "rfid:SCK",
+      "esp:12",
+      "cyan",
+      []
+    ],
+    [
+      "rfid:MISO",
+      "esp:13",
+      "magenta",
+      []
+    ],
+    [
+      "btn_emg:1.l",
+      "bb1:tn.35",
+      "black",
+      []
+    ],
+    [
+      "btn_emg:2.l",
+      "esp:1",
+      "red",
+      []
+    ],
+    [
+      "btn_rst:1.l",
+      "bb1:tn.38",
+      "black",
+      []
+    ],
+    [
+      "btn_rst:2.l",
+      "esp:2",
+      "yellow",
+      []
+    ],
+    [
+      "btn_mode:1.l",
+      "bb1:tn.41",
+      "black",
+      []
+    ],
+    [
+      "btn_mode:2.l",
+      "esp:35",
+      "blue",
+      []
+    ],
+    [
+      "btn_pwr:1.l",
+      "bb1:tn.44",
+      "black",
+      []
+    ],
+    [
+      "btn_pwr:2.l",
+      "esp:36",
+      "green",
+      []
+    ],
+    [
+      "keypad:R1",
+      "esp:19",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R2",
+      "esp:20",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R3",
+      "esp:21",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R4",
+      "esp:47",
+      "purple",
+      []
+    ],
+    [
+      "keypad:C1",
+      "esp:48",
+      "white",
+      []
+    ],
+    [
+      "keypad:C2",
+      "esp:37",
+      "white",
+      []
+    ],
+    [
+      "keypad:C3",
+      "esp:38",
+      "white",
+      []
+    ],
+    [
+      "keypad:C4",
+      "esp:39",
+      "white",
+      []
+    ],
+    [
+      "buzzer:1",
+      "bb1:bn.45",
+      "black",
+      []
+    ],
+    [
+      "buzzer:2",
+      "r_buzzer:1",
+      "orange",
+      []
+    ],
+    [
+      "r_buzzer:2",
+      "esp:5",
+      "orange",
+      []
+    ],
+    [
+      "flame:VCC",
+      "bb1:tp.45",
+      "red",
+      []
+    ],
+    [
+      "flame:GND",
+      "bb1:tn.45",
+      "black",
+      []
+    ],
+    [
+      "flame:DO",
+      "esp:3",
+      "orange",
+      []
+    ],
+    [
+      "mq2:VCC",
+      "bb1:bp.35",
+      "red",
+      []
+    ],
+    [
+      "mq2:GND",
+      "bb1:bn.35",
+      "black",
+      []
+    ],
+    [
+      "mq2:AOUT",
+      "r_mq1:1",
+      "green",
+      []
+    ],
+    [
+      "r_mq1:2",
+      "esp:4",
+      "green",
+      []
+    ],
+    [
+      "r_mq1:2",
+      "r_mq2:1",
+      "green",
+      []
+    ],
+    [
+      "r_mq2:2",
+      "bb1:bn.38",
+      "black",
+      []
+    ],
+    [
+      "rgb:COM",
+      "bb1:bn.48",
+      "black",
+      []
+    ],
+    [
+      "rgb:R",
+      "r_red:1",
+      "red",
+      []
+    ],
+    [
+      "r_red:2",
+      "esp:40",
+      "red",
+      []
+    ],
+    [
+      "rgb:G",
+      "r_green:1",
+      "green",
+      []
+    ],
+    [
+      "r_green:2",
+      "esp:41",
+      "green",
+      []
+    ],
+    [
+      "rgb:B",
+      "r_blue:1",
+      "blue",
+      []
+    ],
+    [
+      "r_blue:2",
+      "esp:42",
+      "blue",
+      []
+    ],
+    [
+      "esp:43",
+      "r_tx:1",
+      "cyan",
+      []
+    ],
+    [
+      "r_tx:2",
+      "bb1:50t.a",
+      "cyan",
+      []
+    ],
+    [
+      "bb1:54t.a",
+      "r_rx_div1:1",
+      "yellow",
+      []
+    ],
+    [
+      "r_rx_div1:2",
+      "esp:44",
+      "yellow",
+      []
+    ],
+    [
+      "r_rx_div1:2",
+      "r_rx_div2:1",
+      "yellow",
+      []
+    ],
+    [
+      "r_rx_div2:2",
+      "bb1:tn.50",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

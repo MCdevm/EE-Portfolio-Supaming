@@ -1,0 +1,1129 @@
+{
+  "version": 1,
+  "author": "Supaming Prombut (670910628)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp_s3",
+      "top": 80,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb_node1",
+      "top": 80,
+      "left": 280,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": -140,
+      "left": 20,
+      "attrs": {
+        "horn": "single"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultra",
+      "top": -140,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "flame",
+      "top": -140,
+      "left": 360,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "mq2",
+      "top": -140,
+      "left": 540,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ili9341",
+      "id": "tft",
+      "top": -140,
+      "left": 720,
+      "attrs": {
+        "type": "ili9341"
+      }
+    },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid",
+      "top": -140,
+      "left": 980,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_emg",
+      "top": 360,
+      "left": 20,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_rst",
+      "top": 360,
+      "left": 100,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_mode",
+      "top": 360,
+      "left": 180,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_pwr",
+      "top": 360,
+      "left": 260,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad",
+      "top": 340,
+      "left": 380,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 360,
+      "left": 660,
+      "attrs": {
+        "mode": "smooth"
+      }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb",
+      "top": 360,
+      "left": 800,
+      "attrs": {
+        "common": "cathode"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_echo1",
+      "top": 110,
+      "left": 320,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_echo2",
+      "top": 160,
+      "left": 320,
+      "attrs": {
+        "value": "2000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_mq1",
+      "top": 110,
+      "left": 440,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_mq2",
+      "top": 160,
+      "left": 440,
+      "attrs": {
+        "value": "2000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_buzzer",
+      "top": 300,
+      "left": 660,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_red",
+      "top": 300,
+      "left": 760,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_green",
+      "top": 300,
+      "left": 830,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_blue",
+      "top": 300,
+      "left": 900,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_uart_tx",
+      "top": 110,
+      "left": 560,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_uart_div1",
+      "top": 110,
+      "left": 680,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_uart_div2",
+      "top": 160,
+      "left": 680,
+      "attrs": {
+        "value": "2000"
+      }
+    },
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp32",
+      "top": 60,
+      "left": 1200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb_node2",
+      "top": 60,
+      "left": 1440,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -140,
+      "left": 1200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_soil",
+      "top": -140,
+      "left": 1360,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_rain",
+      "top": -140,
+      "left": 1520,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -140,
+      "left": 1680,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir",
+      "top": -140,
+      "left": 1860,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_pump",
+      "top": 320,
+      "left": 1240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_fan",
+      "top": 320,
+      "left": 1460,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": 320,
+      "left": 1700,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led",
+      "top": 320,
+      "left": 1800,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 80,
+      "left": 2200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb_node3",
+      "top": 80,
+      "left": 2520,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper",
+      "top": -140,
+      "left": 2200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -140,
+      "left": 2480,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-tm1637-7segment",
+      "id": "tm1637",
+      "top": -140,
+      "left": 2820,
+      "attrs": {}
+    },
+    {
+      "type": "chip-ds1302",
+      "id": "rtc",
+      "top": -140,
+      "left": 3040,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "bb_node1:bn.50",
+      "bb_node2:bn.1",
+      "black",
+      []
+    ],
+    [
+      "bb_node2:bn.50",
+      "bb_node3:bn.1",
+      "black",
+      []
+    ],
+    [
+      "bb_node1:tn.25",
+      "bb_node1:bn.25",
+      "black",
+      []
+    ],
+    [
+      "bb_node2:tn.25",
+      "bb_node2:bn.25",
+      "black",
+      []
+    ],
+    [
+      "bb_node3:tn.25",
+      "bb_node3:bn.25",
+      "black",
+      []
+    ],
+    [
+      "bb_node1:bp.50",
+      "bb_node2:bp.1",
+      "red",
+      []
+    ],
+    [
+      "bb_node2:bp.50",
+      "bb_node3:bp.1",
+      "red",
+      []
+    ],
+    [
+      "esp_s3:3V3.1",
+      "bb_node1:tp.1",
+      "red",
+      []
+    ],
+    [
+      "esp_s3:5V",
+      "bb_node1:bp.1",
+      "red",
+      []
+    ],
+    [
+      "esp_s3:GND.1",
+      "bb_node1:tn.1",
+      "black",
+      []
+    ],
+    [
+      "esp_s3:GND.2",
+      "bb_node1:bn.1",
+      "black",
+      []
+    ],
+    [
+      "servo:PWM",
+      "esp_s3:8",
+      "orange",
+      []
+    ],
+    [
+      "servo:V+",
+      "bb_node1:bp.5",
+      "red",
+      []
+    ],
+    [
+      "servo:GND",
+      "bb_node1:bn.5",
+      "black",
+      []
+    ],
+    [
+      "ultra:VCC",
+      "bb_node1:bp.10",
+      "red",
+      []
+    ],
+    [
+      "ultra:GND",
+      "bb_node1:bn.10",
+      "black",
+      []
+    ],
+    [
+      "ultra:TRIG",
+      "esp_s3:6",
+      "yellow",
+      []
+    ],
+    [
+      "ultra:ECHO",
+      "r_echo1:1",
+      "green",
+      []
+    ],
+    [
+      "r_echo1:2",
+      "esp_s3:7",
+      "green",
+      []
+    ],
+    [
+      "r_echo1:2",
+      "r_echo2:1",
+      "green",
+      []
+    ],
+    [
+      "r_echo2:2",
+      "bb_node1:tn.10",
+      "black",
+      []
+    ],
+    [
+      "tft:VCC",
+      "bb_node1:tp.15",
+      "red",
+      []
+    ],
+    [
+      "tft:GND",
+      "bb_node1:tn.15",
+      "black",
+      []
+    ],
+    [
+      "tft:CS",
+      "esp_s3:17",
+      "gold",
+      []
+    ],
+    [
+      "tft:D/C",
+      "esp_s3:16",
+      "orange",
+      []
+    ],
+    [
+      "tft:RST",
+      "esp_s3:15",
+      "purple",
+      []
+    ],
+    [
+      "tft:MOSI",
+      "esp_s3:11",
+      "blue",
+      []
+    ],
+    [
+      "tft:SCK",
+      "esp_s3:12",
+      "cyan",
+      []
+    ],
+    [
+      "tft:LED",
+      "esp_s3:18",
+      "violet",
+      []
+    ],
+    [
+      "rfid:3.3V",
+      "bb_node1:tp.30",
+      "red",
+      []
+    ],
+    [
+      "rfid:GND",
+      "bb_node1:tn.30",
+      "black",
+      []
+    ],
+    [
+      "rfid:RST",
+      "esp_s3:9",
+      "gray",
+      []
+    ],
+    [
+      "rfid:SDA",
+      "esp_s3:10",
+      "brown",
+      []
+    ],
+    [
+      "rfid:MOSI",
+      "esp_s3:11",
+      "blue",
+      []
+    ],
+    [
+      "rfid:SCK",
+      "esp_s3:12",
+      "cyan",
+      []
+    ],
+    [
+      "rfid:MISO",
+      "esp_s3:13",
+      "magenta",
+      []
+    ],
+    [
+      "btn_emg:1.l",
+      "bb_node1:tn.35",
+      "black",
+      []
+    ],
+    [
+      "btn_emg:2.l",
+      "esp_s3:1",
+      "red",
+      []
+    ],
+    [
+      "btn_rst:1.l",
+      "bb_node1:tn.38",
+      "black",
+      []
+    ],
+    [
+      "btn_rst:2.l",
+      "esp_s3:2",
+      "yellow",
+      []
+    ],
+    [
+      "btn_mode:1.l",
+      "bb_node1:tn.41",
+      "black",
+      []
+    ],
+    [
+      "btn_mode:2.l",
+      "esp_s3:35",
+      "blue",
+      []
+    ],
+    [
+      "btn_pwr:1.l",
+      "bb_node1:tn.44",
+      "black",
+      []
+    ],
+    [
+      "btn_pwr:2.l",
+      "esp_s3:36",
+      "green",
+      []
+    ],
+    [
+      "keypad:R1",
+      "esp_s3:19",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R2",
+      "esp_s3:20",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R3",
+      "esp_s3:21",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R4",
+      "esp_s3:47",
+      "purple",
+      []
+    ],
+    [
+      "keypad:C1",
+      "esp_s3:48",
+      "white",
+      []
+    ],
+    [
+      "keypad:C2",
+      "esp_s3:37",
+      "white",
+      []
+    ],
+    [
+      "keypad:C3",
+      "esp_s3:38",
+      "white",
+      []
+    ],
+    [
+      "keypad:C4",
+      "esp_s3:39",
+      "white",
+      []
+    ],
+    [
+      "buzzer:1",
+      "bb_node1:bn.45",
+      "black",
+      []
+    ],
+    [
+      "buzzer:2",
+      "r_buzzer:1",
+      "orange",
+      []
+    ],
+    [
+      "r_buzzer:2",
+      "esp_s3:5",
+      "orange",
+      []
+    ],
+    [
+      "flame:VCC",
+      "bb_node1:tp.45",
+      "red",
+      []
+    ],
+    [
+      "flame:GND",
+      "bb_node1:tn.45",
+      "black",
+      []
+    ],
+    [
+      "flame:DO",
+      "esp_s3:3",
+      "orange",
+      []
+    ],
+    [
+      "mq2:VCC",
+      "bb_node1:bp.35",
+      "red",
+      []
+    ],
+    [
+      "mq2:GND",
+      "bb_node1:bn.35",
+      "black",
+      []
+    ],
+    [
+      "mq2:AOUT",
+      "r_mq1:1",
+      "green",
+      []
+    ],
+    [
+      "r_mq1:2",
+      "esp_s3:4",
+      "green",
+      []
+    ],
+    [
+      "r_mq1:2",
+      "r_mq2:1",
+      "green",
+      []
+    ],
+    [
+      "r_mq2:2",
+      "bb_node1:bn.38",
+      "black",
+      []
+    ],
+    [
+      "rgb:COM",
+      "bb_node1:bn.48",
+      "black",
+      []
+    ],
+    [
+      "rgb:R",
+      "r_red:1",
+      "red",
+      []
+    ],
+    [
+      "r_red:2",
+      "esp_s3:40",
+      "red",
+      []
+    ],
+    [
+      "rgb:G",
+      "r_green:1",
+      "green",
+      []
+    ],
+    [
+      "r_green:2",
+      "esp_s3:41",
+      "green",
+      []
+    ],
+    [
+      "rgb:B",
+      "r_blue:1",
+      "blue",
+      []
+    ],
+    [
+      "r_blue:2",
+      "esp_s3:42",
+      "blue",
+      []
+    ],
+    [
+      "esp32:3V3",
+      "bb_node2:tp.1",
+      "red",
+      []
+    ],
+    [
+      "esp32:GND.1",
+      "bb_node2:tn.1",
+      "black",
+      []
+    ],
+    [
+      "esp32:VIN",
+      "bb_node2:bp.1",
+      "red",
+      []
+    ],
+    [
+      "esp32:GND.2",
+      "bb_node2:bn.1",
+      "black",
+      []
+    ],
+    [
+      "dht:VCC",
+      "bb_node2:tp.5",
+      "red",
+      []
+    ],
+    [
+      "dht:GND",
+      "bb_node2:tn.5",
+      "black",
+      []
+    ],
+    [
+      "dht:SDA",
+      "esp32:D14",
+      "green",
+      []
+    ],
+    [
+      "pot_soil:VCC",
+      "bb_node2:tp.10",
+      "red",
+      []
+    ],
+    [
+      "pot_soil:GND",
+      "bb_node2:tn.10",
+      "black",
+      []
+    ],
+    [
+      "pot_soil:SIG",
+      "esp32:D32",
+      "yellow",
+      []
+    ],
+    [
+      "pot_rain:VCC",
+      "bb_node2:tp.15",
+      "red",
+      []
+    ],
+    [
+      "pot_rain:GND",
+      "bb_node2:tn.15",
+      "black",
+      []
+    ],
+    [
+      "pot_rain:SIG",
+      "esp32:D33",
+      "blue",
+      []
+    ],
+    [
+      "ldr:VCC",
+      "bb_node2:tp.20",
+      "red",
+      []
+    ],
+    [
+      "ldr:GND",
+      "bb_node2:tn.20",
+      "black",
+      []
+    ],
+    [
+      "ldr:AO",
+      "esp32:D34",
+      "purple",
+      []
+    ],
+    [
+      "pir:VCC",
+      "bb_node2:bp.10",
+      "red",
+      []
+    ],
+    [
+      "pir:GND",
+      "bb_node2:bn.10",
+      "black",
+      []
+    ],
+    [
+      "pir:OUT",
+      "esp32:D27",
+      "orange",
+      []
+    ],
+    [
+      "relay_pump:VCC",
+      "bb_node2:bp.15",
+      "red",
+      []
+    ],
+    [
+      "relay_pump:GND",
+      "bb_node2:bn.15",
+      "black",
+      []
+    ],
+    [
+      "relay_pump:IN",
+      "esp32:D25",
+      "cyan",
+      []
+    ],
+    [
+      "relay_fan:VCC",
+      "bb_node2:bp.20",
+      "red",
+      []
+    ],
+    [
+      "relay_fan:GND",
+      "bb_node2:bn.20",
+      "black",
+      []
+    ],
+    [
+      "relay_fan:IN",
+      "esp32:D26",
+      "magenta",
+      []
+    ],
+    [
+      "esp32:D13",
+      "r_led:1",
+      "green",
+      []
+    ],
+    [
+      "r_led:2",
+      "led_green:A",
+      "green",
+      []
+    ],
+    [
+      "led_green:C",
+      "bb_node2:bn.25",
+      "black",
+      []
+    ],
+    [
+      "uno:5V",
+      "bb_node3:tp.1",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "bb_node3:tn.1",
+      "black",
+      []
+    ],
+    [
+      "uno:VIN",
+      "bb_node3:bp.1",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.2",
+      "bb_node3:bn.1",
+      "black",
+      []
+    ],
+    [
+      "stepper:A-",
+      "uno:8",
+      "orange",
+      []
+    ],
+    [
+      "stepper:A+",
+      "uno:9",
+      "yellow",
+      []
+    ],
+    [
+      "stepper:B+",
+      "uno:10",
+      "green",
+      []
+    ],
+    [
+      "stepper:B-",
+      "uno:11",
+      "blue",
+      []
+    ],
+    [
+      "tm1637:VCC",
+      "bb_node3:tp.10",
+      "red",
+      []
+    ],
+    [
+      "tm1637:GND",
+      "bb_node3:tn.10",
+      "black",
+      []
+    ],
+    [
+      "tm1637:CLK",
+      "uno:2",
+      "yellow",
+      []
+    ],
+    [
+      "tm1637:DIO",
+      "uno:3",
+      "green",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "bb_node3:tp.15",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "bb_node3:tn.15",
+      "black",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "uno:A4",
+      "blue",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "uno:A5",
+      "purple",
+      []
+    ],
+    [
+      "rtc:VCC",
+      "bb_node3:tp.25",
+      "red",
+      []
+    ],
+    [
+      "rtc:GND",
+      "bb_node3:tn.25",
+      "black",
+      []
+    ],
+    [
+      "rtc:RST",
+      "uno:4",
+      "green",
+      []
+    ],
+    [
+      "rtc:DAT",
+      "uno:5",
+      "blue",
+      []
+    ],
+    [
+      "rtc:CLK",
+      "uno:6",
+      "yellow",
+      []
+    ],
+    [
+      "esp_s3:43",
+      "r_uart_tx:1",
+      "cyan",
+      []
+    ],
+    [
+      "r_uart_tx:2",
+      "bb_node1:50t.a",
+      "cyan",
+      []
+    ],
+    [
+      "bb_node1:50t.b",
+      "bb_node3:40t.a",
+      "cyan",
+      []
+    ],
+    [
+      "bb_node3:40t.b",
+      "uno:0",
+      "cyan",
+      []
+    ],
+    [
+      "uno:1",
+      "bb_node3:44t.a",
+      "yellow",
+      []
+    ],
+    [
+      "bb_node3:44t.b",
+      "r_uart_div1:1",
+      "yellow",
+      []
+    ],
+    [
+      "r_uart_div1:2",
+      "esp_s3:44",
+      "yellow",
+      []
+    ],
+    [
+      "r_uart_div1:2",
+      "r_uart_div2:1",
+      "yellow",
+      []
+    ],
+    [
+      "r_uart_div2:2",
+      "bb_node1:tn.50",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

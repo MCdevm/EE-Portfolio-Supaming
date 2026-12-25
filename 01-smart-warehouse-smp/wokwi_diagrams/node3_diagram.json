@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "author": "Supaming Prombut (670910628)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 80,
+      "left": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb1",
+      "top": 80,
+      "left": 360,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper",
+      "top": -140,
+      "left": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -140,
+      "left": 320,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-tm1637-7segment",
+      "id": "tm1637",
+      "top": -140,
+      "left": 660,
+      "attrs": {}
+    },
+    {
+      "type": "chip-ds1302",
+      "id": "rtc",
+      "top": -140,
+      "left": 880,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_rx_uno",
+      "top": 320,
+      "left": 400,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_tx_uno1",
+      "top": 320,
+      "left": 520,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_tx_uno2",
+      "top": 370,
+      "left": 520,
+      "attrs": {
+        "value": "2000"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "uno:5V",
+      "bb1:tp.1",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "bb1:tn.1",
+      "black",
+      []
+    ],
+    [
+      "uno:VIN",
+      "bb1:bp.1",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.2",
+      "bb1:bn.1",
+      "black",
+      []
+    ],
+    [
+      "bb1:tn.25",
+      "bb1:bn.25",
+      "black",
+      []
+    ],
+    [
+      "stepper:A-",
+      "uno:8",
+      "orange",
+      []
+    ],
+    [
+      "stepper:A+",
+      "uno:9",
+      "yellow",
+      []
+    ],
+    [
+      "stepper:B+",
+      "uno:10",
+      "green",
+      []
+    ],
+    [
+      "stepper:B-",
+      "uno:11",
+      "blue",
+      []
+    ],
+    [
+      "tm1637:VCC",
+      "bb1:tp.10",
+      "red",
+      []
+    ],
+    [
+      "tm1637:GND",
+      "bb1:tn.10",
+      "black",
+      []
+    ],
+    [
+      "tm1637:CLK",
+      "uno:2",
+      "yellow",
+      []
+    ],
+    [
+      "tm1637:DIO",
+      "uno:3",
+      "green",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "bb1:tp.15",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "bb1:tn.15",
+      "black",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "uno:A4",
+      "blue",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "uno:A5",
+      "purple",
+      []
+    ],
+    [
+      "rtc:VCC",
+      "bb1:tp.25",
+      "red",
+      []
+    ],
+    [
+      "rtc:GND",
+      "bb1:tn.25",
+      "black",
+      []
+    ],
+    [
+      "rtc:RST",
+      "uno:4",
+      "green",
+      []
+    ],
+    [
+      "rtc:DAT",
+      "uno:5",
+      "blue",
+      []
+    ],
+    [
+      "rtc:CLK",
+      "uno:6",
+      "yellow",
+      []
+    ],
+    [
+      "bb1:40t.a",
+      "r_rx_uno:1",
+      "cyan",
+      []
+    ],
+    [
+      "r_rx_uno:2",
+      "uno:0",
+      "cyan",
+      []
+    ],
+    [
+      "uno:1",
+      "r_tx_uno1:1",
+      "yellow",
+      []
+    ],
+    [
+      "r_tx_uno1:2",
+      "r_tx_uno2:1",
+      "yellow",
+      []
+    ],
+    [
+      "r_tx_uno1:2",
+      "bb1:44t.a",
+      "yellow",
+      []
+    ],
+    [
+      "r_tx_uno2:2",
+      "bb1:bn.44",
+      "black",
+      []
+    ],
+    [
+      "uno:GND.3",
+      "bb1:tn.40",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
