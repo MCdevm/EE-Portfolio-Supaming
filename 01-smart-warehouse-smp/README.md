@@ -28,6 +28,7 @@ The **Smart Warehouse System (SMP)** integrates three coordinated microcontrolle
 - **9-Level LCD Priority Engine (Node 3):** Guarantees critical hazards (`1. Fire`, `2. Gas`, `3. Manual E-Stop`, `4. Intruder`) always preempt environmental alerts (`5. Overheat`, `6. High RH`, `7. Soil/Rain`) and normal status (`8. Standby`, `9. Normal`).
 - **180° Radar & Security Lockout:** `SG90` + `HC-SR04` sweeps `0°–180°` in `30°` steps; two consecutive hits `< 12 cm` freeze the radar, trigger the buzzer, alert Node 3 & LINE, and require `MFRC522` RFID tap or Master PIN on Keypad/Node-RED to unlock.
 - **Flame / MQ-2 E-Stop Interlock:** Dual-sample noise filter + hardware Factory Lockout cuts all relays/motors immediately and enforces a 10-second sensor grace period after reset.
+- **Hardware Protocols & Peripherals:** **`SPI`** (`ST7789` IPS TFT, `MFRC522` RFID), **`I2C`** (`16x2` LCD), **`UART (115200 baud)`** (inter-node bridge), **`PWM`** (`SG90` radar servo), **`ADC`** (`MQ-2` analog gas & `LDR`), **`GPIO`** (4x4 keypad, relays, E-Stop interlock, stepper driver), and **`MQTT`** (telemetry & remote SCADA).
 
 ---
 

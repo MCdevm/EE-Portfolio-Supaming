@@ -17,9 +17,9 @@
 | **Programming & Firmware** | `C / C++` (Primary — Embedded AVR/ESP32), `Python` (Computer Vision, Flask, MQTT, Automation), `Flutter` |
 | **Circuit & PCB Design** | `OrCAD Capture / PSpice`, `Proteus` (v7/8), `KiCad 10 (Basic)`, `AutoCAD` (2D Basic), Home PCB Etching & Soldering |
 | **Signal, Control & Vision** | `MATLAB 2024a`, `YOLOv8` (Ultralytics), `OpenCV` |
-| **Industrial IoT & Automation** | `Arduino IDE`, `Node-RED` (7-Tab SCADA Dashboard), `MQTT` (`broker.hivemq.com`), `UART` (`115200 baud`), `Make.com`, `LINE OA Messaging API` |
+| **Industrial IoT & Embedded** | `Arduino IDE`, `SPI`, `I2C`, `UART` (`115200 baud`), `PWM`, `ADC`, `GPIO`, `Node-RED` (7-Tab SCADA Dashboard), `MQTT` (`broker.hivemq.com`), `Make.com`, `LINE OA Messaging API` |
 | **Networking & Lab Instruments** | `Cisco Packet Tracer` (Multi-VLAN, 802.1Q, OSPFv2, DHCP Relay, NAT/PAT), VNA (`S11`/`S21`, Return Loss, VSWR), Digital Multimeter, Oscilloscope |
-| **Development IDEs & Tools** | `VS Code`, `PyCharm`, `Antigravity` |
+| **Development IDEs & Tools** | `VS Code`, `PyCharm`, `Antigravity`, `Git / GitHub` |
 
 ---
 
@@ -28,7 +28,7 @@
 | # | Project | Key Engineering Highlights | Folder |
 |---|---|---|---|
 | **01** | **Smart Warehouse System (SMP)** | 3-node distributed architecture (`ESP32-S3` / `ESP32` / `Arduino Uno R3`) over `MQTT` + `UART (115200 baud)`, 6 selective auto subsystems, 9-level LCD priority engine, 180° `SG90/HC-SR04` radar (`<12 cm`), Flame/`MQ-2` E-Stop interlock, `RFID RC522` + Keypad NVS auth, `YOLOv8` bottle counting & intrusion capture, 7-tab `Node-RED` SCADA & `LINE Bot` alerts | [`01-smart-warehouse-smp/`](./01-smart-warehouse-smp/) |
-| **02** | **Adjustable DC Power Supply — Bridge Rectifier & LM317T (Home-Etched PCB)** | `220V AC -> 1.3V–17V DC` (`1.27V–17.3V` measured), `1N4007` full-wave bridge, `680µF` capacitor filter, `LM317T` linear regulator; circuit calculations, `OrCAD Capture / PSpice` schematic & simulation, ferric-chloride home PCB etching/soldering & multimeter load verification (`2.0%` vs theoretical; 2-person team — EasyEDA PCB layout by teammate) | [`02-adjustable-dc-rectifier-pcb/`](./02-adjustable-dc-rectifier-pcb/) |
+| **02** | **Adjustable DC Power Supply — Bridge Rectifier & LM317T (Home-Etched PCB)** | `220V AC -> 12V AC -> regulated 1.3V–17V DC` (`1.27V–17.3V` measured), **`220V/12V AC` step-down transformer (50 Hz, 2W EI-core)**, `1N4007` full-wave bridge, `680µF` capacitor filter, `LM317T` linear regulator; circuit calculations, `OrCAD Capture / PSpice` schematic & simulation, ferric-chloride home PCB etching/soldering & **Linear Regulator / Load-Regulation Bench Testing** (`2.0%` vs theoretical; 2-person team — EasyEDA PCB layout by teammate) | [`02-adjustable-dc-rectifier-pcb/`](./02-adjustable-dc-rectifier-pcb/) |
 | **03** | **1D & 2D Signal Sampling and Aliasing Analysis** | `MATLAB 2024a`, Nyquist-Shannon sampling theorem across oversampling (`600 Hz`), near-Nyquist (`110 Hz`), critical zero-crossing (`100 Hz`), and undersampling (`75 Hz`) on a `50 Hz` sine wave; `1D CTFT / DTFT / DFT / FFT` + `2D-DFT` (`fft2`, `fftshift`, log scaling) spatial frequency & RGB/grayscale aliasing | [`03-matlab-sampling-aliasing/`](./03-matlab-sampling-aliasing/) |
 
 ---
