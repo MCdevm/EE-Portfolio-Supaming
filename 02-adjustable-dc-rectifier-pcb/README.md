@@ -8,12 +8,17 @@
 
 ## Overview & Key Specifications
 
-Designed, simulated, etched, soldered, and bench-tested an adjustable linear DC power supply converting `220V AC` mains into a regulated **`1.3V–17V DC`** (`1.27V–17.3V` measured) bench output:
+Collaboratively engineered (2-person team) an adjustable linear DC power supply converting `220V AC` mains into a regulated **`1.3V–17V DC`** (`1.27V–17.3V` measured) bench output:
 
 - **Input Stage:** `220V AC -> 12V AC` step-down transformer (`14.1 Vrms` no-load -> `19.94 Vpk`) via `2-pin Terminal Block`.
 - **Rectification & Filtering:** `1N4007` full-wave diode bridge rectifier (`18.18 Vdc` measured rectified peak) + **`680µF`** bulk electrolytic filter capacitor + `0.1µF` / `10µF` decoupling capacitors.
 - **Voltage Regulation & Protection:** **`LM317T`** adjustable 3-terminal positive regulator mounted on an aluminum heatsink, `1N4148` protection diode, `5kΩ` potentiometer for continuous output adjustment, red LED power indicator, and integrated digital voltmeter module.
-- **CAD & Fabrication:** Circuit verification in **`OrCAD PSpice`**, single-sided PCB layout in **`EasyEDA`**, toner transfer + manual touch-up, ferric-chloride (`FeCl3` 1:2) home etching, acetone cleaning, drilling, and through-hole soldering.
+- **CAD & Fabrication:** Circuit calculations, schematic capture & simulation in **`OrCAD Capture / PSpice`**, single-sided PCB layout in `EasyEDA` (by teammate), toner transfer + manual touch-up, ferric-chloride (`FeCl3` 1:2) home PCB etching, acetone cleaning, drilling, and through-hole hand soldering.
+
+## Team Contribution Split (2-Person Team)
+
+- **Supaming Prombut (`670910628`):** Circuit calculations (`1N4007` full-wave bridge rectifier, `680µF` capacitor filter, `LM317T` output & divider sizing), schematic capture and simulation in **`OrCAD Capture / PSpice`**, hardware assembly, ferric-chloride home PCB etching and through-hole soldering, and bench verification under resistive & DC motor loads with a digital multimeter.
+- **Supattra Phimthongngam (`670910411`):** Single-sided PCB layout in **`EasyEDA`** and collaborative hardware fabrication support.
 
 ## Bench Verification & Multimeter Load Tests
 

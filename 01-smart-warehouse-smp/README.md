@@ -1,4 +1,4 @@
-# 01 — Smart Multi-Agent Warehouse System (SMP)
+# 01 — Smart Warehouse System (SMP)
 
 **Author:** Supaming Prombut (`670910628`) — Silpakorn University  
 **Google Drive Media & Flowchart PDF:** [View in Google Drive Portfolio](https://drive.google.com/drive/folders/174BKtkVf_Ubdo43VF4w_Hqb6aRzn5h1B?usp=sharing)
@@ -9,7 +9,7 @@
 
 ## 1. System Architecture (3-Node Distributed Edge + AI Vision + SCADA)
 
-The **Smart Multi-Agent Warehouse System (SMP)** integrates three coordinated microcontroller nodes, a Python/YOLOv8 vision & chatbot backend, a 7-tab Node-RED SCADA web console, and a LINE Official Account interface:
+The **Smart Warehouse System (SMP)** integrates three coordinated microcontroller nodes, a Python/YOLOv8 vision & chatbot backend, a 7-tab Node-RED SCADA web console, and a LINE Official Account interface:
 
 | Subsystem | Hardware / Stack | Primary Responsibilities |
 |---|---|---|
