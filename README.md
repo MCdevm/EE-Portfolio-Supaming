@@ -12,10 +12,10 @@
 
 ## Visual Engineering Highlights
 
-| 01 · Smart Warehouse System (3-Node MCU) | 02 · LM317T DC Supply (Home-Etched PCB) | 03 · 1D/2D Sampling & Aliasing (MATLAB) |
-|---|---|---|
-| [![Node 1 Hardware](./01-smart-warehouse-smp/hardware_photos/04_Node1_TFT_RFID_MQ2_Security_Setup.jpg)](./01-smart-warehouse-smp/) | [![Finished PCB Load Test](./02-adjustable-dc-rectifier-pcb/figures/06_finished_enclosure_load_test_16v.jpg)](./02-adjustable-dc-rectifier-pcb/) | [![1D DFT/FFT Spectrum](./03-matlab-sampling-aliasing/figures/03_1d_dft_fft_spectrum_4cases.png)](./03-matlab-sampling-aliasing/) |
-| `ESP32-S3 / ESP32 / Uno · MQTT · YOLOv8 · Node-RED` | `OrCAD/PSpice · FeCl3 PCB · 1.27–17.3V DC Measured` | `MATLAB 2024a · CTFT/DTFT/DFT · 2D-DFT Aliasing` |
+| 01 · Smart Warehouse (3-Node MCU) | 02 · LM317T DC Supply (Home PCB) | 03 · 1D/2D Aliasing (MATLAB) |
+| :---: | :---: | :---: |
+| <a href="./01-smart-warehouse-smp/"><img src="./01-smart-warehouse-smp/hardware_photos/04_Node1_TFT_RFID_MQ2_Security_Setup.jpg" width="260" alt="Smart Warehouse Node 1" /></a> | <a href="./02-adjustable-dc-rectifier-pcb/"><img src="./02-adjustable-dc-rectifier-pcb/figures/06_finished_enclosure_load_test_16v.jpg" width="260" alt="LM317T PCB Load Test" /></a> | <a href="./03-matlab-sampling-aliasing/"><img src="./03-matlab-sampling-aliasing/figures/03_1d_dft_fft_spectrum_4cases.png" width="260" alt="MATLAB 1D DFT Spectrum" /></a> |
+| `ESP32-S3 / Uno · MQTT · YOLOv8` | `OrCAD/PSpice · FeCl3 PCB · 17.3V` | `MATLAB 2024a · DTFT/DFT · 2D-DFT` |
 
 ---
 
@@ -36,9 +36,9 @@
 
 | # | Project | Key Engineering Highlights | Folder |
 |---|---|---|---|
-| **01** | **Smart Warehouse System (SMP)** | 3-node distributed architecture (`ESP32-S3` / `ESP32` / `Arduino Uno R3`) over `MQTT` + `UART (115200 baud)`, 6 selective auto subsystems, 9-level LCD priority engine, 180° `SG90/HC-SR04` radar (`<12 cm`), Flame/`MQ-2` E-Stop interlock, `RFID RC522` + Keypad NVS auth, `YOLOv8` bottle counting & intrusion capture, 7-tab `Node-RED` SCADA & `LINE Bot` alerts | [`01-smart-warehouse-smp/`](./01-smart-warehouse-smp/) |
-| **02** | **Adjustable DC Power Supply — Bridge Rectifier & LM317T (Home-Etched PCB)** | `220V AC -> 12V AC -> regulated 1.3V–17V DC` (`1.27V–17.3V` measured), **`220V/12V AC` step-down transformer (50 Hz, 2W EI-core)**, `1N4007` full-wave bridge, `680µF` capacitor filter, `LM317T` linear regulator; circuit calculations, `OrCAD Capture / PSpice` schematic & simulation, ferric-chloride home PCB etching/soldering & load-regulation bench testing (`2.0%` vs theoretical; 2-person team — EasyEDA PCB layout by teammate) | [`02-adjustable-dc-rectifier-pcb/`](./02-adjustable-dc-rectifier-pcb/) |
-| **03** | **1D & 2D Signal Sampling and Aliasing Analysis** | `MATLAB 2024a`, Nyquist-Shannon sampling theorem across oversampling (`600 Hz`), near-Nyquist (`110 Hz`), critical zero-crossing (`100 Hz`), and undersampling (`75 Hz`) on a `50 Hz` sine wave; `1D CTFT / DTFT / DFT / FFT` + `2D-DFT` (`fft2`, `fftshift`, log scaling) spatial frequency & RGB/grayscale aliasing with reproducible `.m` scripts | [`03-matlab-sampling-aliasing/`](./03-matlab-sampling-aliasing/) |
+| **01** | **Smart Warehouse System (SMP)** | 3-node distributed architecture (`ESP32-S3` / `ESP32` / `Arduino Uno R3`) over `MQTT` + `UART (115200 baud)`, 6 selective auto subsystems, 9-level LCD priority engine, 180° `SG90/HC-SR04` radar (`<12 cm`), Flame/`MQ-2` E-Stop interlock, `RFID RC522` + Keypad NVS auth, `YOLOv8` bottle counting & intrusion capture, 7-tab `Node-RED` SCADA & `LINE Bot` alerts | [Open](./01-smart-warehouse-smp/) |
+| **02** | **Adjustable DC Power Supply — Bridge Rectifier & LM317T (Home-Etched PCB)** | `220V AC -> 12V AC -> regulated 1.3V–17V DC` (`1.27V–17.3V` measured), **`220V/12V AC` step-down transformer (50 Hz, 2W EI-core)**, `1N4007` full-wave bridge, `680µF` capacitor filter, `LM317T` linear regulator; circuit calculations, `OrCAD Capture / PSpice` schematic & simulation, ferric-chloride home PCB etching/soldering & load-regulation bench testing (`2.0%` vs theoretical; 2-person team — EasyEDA PCB layout by teammate) | [Open](./02-adjustable-dc-rectifier-pcb/) |
+| **03** | **1D & 2D Signal Sampling and Aliasing Analysis** | `MATLAB 2024a`, Nyquist-Shannon sampling theorem across oversampling (`600 Hz`), near-Nyquist (`110 Hz`), critical zero-crossing (`100 Hz`), and undersampling (`75 Hz`) on a `50 Hz` sine wave; `1D CTFT / DTFT / DFT / FFT` + `2D-DFT` (`fft2`, `fftshift`, log scaling) spatial frequency & RGB/grayscale aliasing with reproducible `.m` scripts | [Open](./03-matlab-sampling-aliasing/) |
 
 ---
 

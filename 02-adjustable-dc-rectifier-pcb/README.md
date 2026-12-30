@@ -34,8 +34,8 @@ Collaboratively engineered (2-person team) an adjustable linear DC power supply 
 | ![EasyEDA PCB Layout](./figures/04_easyeda_pcb_layout.png) | ![Home-Etched PCB Multimeter Test](./figures/05_home_etched_pcb_multimeter_test.jpg) |
 
 | Completed PCB Bench Check (`10.0 V` Setpoint) | Final Acrylic Enclosure & Load Test (`16.0 V` LED Load) |
-|---|---|
-| ![Finished PCB 10V Bench Check](./figures/07_finished_pcb_10v_bench_check.jpg) | ![Finished Enclosure Load Test 16V](./figures/06_finished_enclosure_load_test_16v.jpg) |
+| :---: | :---: |
+| <img src="./figures/07_finished_pcb_10v_bench_check.jpg" width="400" alt="Finished PCB 10V Bench Check" /> | <img src="./figures/06_finished_enclosure_load_test_16v.jpg" width="400" alt="Finished Enclosure Load Test 16V" /> |
 
 ---
 
