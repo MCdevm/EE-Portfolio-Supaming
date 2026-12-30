@@ -10,7 +10,7 @@
 
 Implemented end-to-end **`MATLAB 2024a`** simulations verifying the **Nyquist-Shannon Sampling Theorem** across both 1D time-series waveforms (`1D CTFT / DTFT / DFT / FFT`) and 2D digital images (`2D-DFT`):
 
-### 1. 1D Signal Sampling (`f0 = 50 Hz` Sine Wave, `T_dur = 0.06s`)
+### 1. 1D Signal Sampling (`f0 = 50 Hz` Sine Wave)
 Compared continuous-time baseline (`fs_analog >= 10 kHz`, Dirac Delta CTFT peaks at `±100π rad/s`) against 4 sampling regimes:
 
 | Case | Sampling Rate (`fs`) | Digital Freq (`ωd`) | Behavior & Frequency-Domain Finding |
@@ -22,4 +22,32 @@ Compared continuous-time baseline (`fs_analog >= 10 kHz`, Dirac Delta CTFT peaks
 
 ### 2. 2D Spatial Frequency & Image Aliasing (`2D-DFT`)
 - Computed 2D spatial spectrum using `fft2`, `fftshift` (centering DC), and logarithmic compression `log(1 + |X|)` across both **`cycles/pixel`** (`[-0.5, 0.5]`) and **`radians/pixel`** (`[-π, π]`).
-- Simulated 8x unfiltered downsampling (`factor = 8`) on grayscale and multi-channel RGB images (green channel reference), demonstrating edge stair-stepping (**Jaggies**), directional spectral overlap, **Moiré patterns**, and false color artifacts.
+- Simulated 8x unfiltered downsampling (`factor = 8`) on grayscale and multi-channel RGB images, demonstrating edge stair-stepping (**Jaggies**), directional spectral overlap, **Moiré patterns**, and false color artifacts.
+
+---
+
+## Simulation Results (`MATLAB 2024a`)
+
+### 1D Time-Domain Sampling (4 Cases)
+![1D Sampling 4 Cases](./figures/01_1d_sampling_4cases_time_domain.png)
+
+### 1D Frequency-Domain Spectra (DTFT & DFT/FFT)
+
+| DTFT Magnitude Spectrum (`[-3π, 3π]`) | DFT / FFT Magnitude Spectrum (`k = 0..N-1`) |
+|---|---|
+| ![DTFT 4 Cases](./figures/02_1d_dtft_spectrum_4cases.png) | ![DFT/FFT 4 Cases](./figures/03_1d_dft_fft_spectrum_4cases.png) |
+
+### 2D Spatial Frequency & Aliasing Demonstration
+
+![Original vs 8x Aliased Image Comparison](./figures/05_2d_image_aliasing_comparison.png)
+
+| Original 2D-DFT Spectrum (`cycles/pixel`) | Spectrum After 8x Downsampling (Overlap / Aliasing) |
+|---|---|
+| ![2D-DFT Spectrum](./figures/04_2d_spatial_frequency_spectrum.jpg) | ![2D Aliased Spectrum](./figures/06_2d_aliased_spectrum_overlap.png) |
+
+---
+
+## Reproducible MATLAB Scripts
+
+- [`scripts/sampling_1d_nyquist_aliasing.m`](./scripts/sampling_1d_nyquist_aliasing.m) — Reproduces the 4 sampling regimes (`600 / 110 / 100 / 75 Hz`) across time domain, DTFT, and DFT/FFT.
+- [`scripts/spatial_2d_dft_aliasing.m`](./scripts/spatial_2d_dft_aliasing.m) — Computes centered `2D-DFT` log-magnitude spectra and demonstrates unfiltered `8x` spatial downsampling.

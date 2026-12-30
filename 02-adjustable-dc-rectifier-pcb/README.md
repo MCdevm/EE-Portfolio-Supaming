@@ -15,6 +15,30 @@ Collaboratively engineered (2-person team) an adjustable linear DC power supply 
 - **Voltage Regulation & Protection:** **`LM317T`** adjustable 3-terminal positive regulator mounted on an aluminum heatsink, `1N4148` protection diode, `5kΩ` potentiometer for continuous output adjustment, red LED power indicator, and integrated digital voltmeter module.
 - **CAD & Fabrication:** Circuit calculations, schematic capture & simulation in **`OrCAD Capture / PSpice`**, single-sided PCB layout in `EasyEDA` (by teammate), toner transfer + manual touch-up, ferric-chloride (`FeCl3` 1:2) home PCB etching, acetone cleaning, drilling, and through-hole hand soldering.
 
+---
+
+## Schematic, Simulation, PCB Layout & Bench Verification
+
+### 1. OrCAD Capture / PSpice Schematic & Simulation
+
+![OrCAD Capture / PSpice Schematic](./figures/01_orcad_pspice_schematic.png)
+
+| Multi-Voltage Regulated Output Sweep (`3.8V–14V`) | Stage-by-Stage Transient & Ripple Waveforms |
+|---|---|
+| ![PSpice Multi-Voltage Sweep](./figures/02_pspice_multi_voltage_output.png) | ![PSpice Stage Waveforms](./figures/03_pspice_stage_waveforms.png) |
+
+### 2. Single-Sided PCB Layout & Home-Etched Hardware Fabrication
+
+| EasyEDA Single-Sided Layout (by Teammate) | Etched Copper Side & VC830L Multimeter Check (`1.23 V` Ref) |
+|---|---|
+| ![EasyEDA PCB Layout](./figures/04_easyeda_pcb_layout.png) | ![Home-Etched PCB Multimeter Test](./figures/05_home_etched_pcb_multimeter_test.jpg) |
+
+| Completed PCB Bench Check (`10.0 V` Setpoint) | Final Acrylic Enclosure & Load Test (`16.0 V` LED Load) |
+|---|---|
+| ![Finished PCB 10V Bench Check](./figures/07_finished_pcb_10v_bench_check.jpg) | ![Finished Enclosure Load Test 16V](./figures/06_finished_enclosure_load_test_16v.jpg) |
+
+---
+
 ## Team Contribution Split (2-Person Team)
 
 - **Supaming Prombut (`670910628`):** Circuit calculations (`1N4007` full-wave bridge rectifier, `680µF` capacitor filter, `LM317T` output & divider sizing), schematic capture and simulation in **`OrCAD Capture / PSpice`**, hardware assembly, ferric-chloride home PCB etching and through-hole soldering, and bench verification under resistive & DC motor loads with a digital multimeter.
